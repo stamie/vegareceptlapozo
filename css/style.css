@@ -123,6 +123,12 @@ body {
     
 
     }
+.search-row.c2 {
+        grid-auto-flow: row;
+
+    
+
+    }
 
     .app-header {
         flex-direction: column;
