@@ -118,7 +118,10 @@ body {
 
 @media (max-width: 768px) {
     .search-row {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
+
+    
+
     }
 
     .app-header {
