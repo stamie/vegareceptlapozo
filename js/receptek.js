@@ -199,7 +199,7 @@ async function loadReceptek() {
 
     function isKategoriakOk() {
       const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-      if (rows.length == 0)
+      if (rows.length() == 0)
         return false;
       console.log(rows);
       return true;
@@ -207,7 +207,7 @@ async function loadReceptek() {
 
     function isAlapanyagokOk() {
       const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
-      if (rows.length == 0)
+      if (rows.length() == 0)
         return false;
       console.log(rows);
       return true;
