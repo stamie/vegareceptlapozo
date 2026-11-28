@@ -231,7 +231,7 @@ function openModal(recipeId) {
     modalSource.innerHTML = recipe.forrasa
       ? `Forrás: ${recipe.link ? `<a href="${recipe.link}" target="_blank">${recipe.forrasa}</a>` : recipe.forras}`
       : "";
-    modalDescription.textContent = recipe.recept || "Nincs leírás.";
+    modalDescription.textContent = recipe.recept || "Nincs megjegyzés.";
     modal.classList.add("active");
   }
 };
