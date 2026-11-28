@@ -199,12 +199,16 @@ async function loadReceptek() {
 
     function isKategoriakOk() {
       const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+      if (rows.length == 0)
+        return false;
       console.log(rows);
       return true;
     }
 
     function isAlapanyagokOk() {
       const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+      if (rows.length == 0)
+        return false;
       console.log(rows);
       return true;
     }
