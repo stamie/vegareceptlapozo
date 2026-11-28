@@ -198,13 +198,13 @@ async function loadReceptek() {
     }
 
     function isKategoriakOk() {
-      const rows = document.getElementById('kategoriak').getElementsByTagName('tbody').getElementsByTagName('tr');
+      const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
       console.log(rows);
       return true;
     }
 
     function isAlapanyagokOk() {
-      const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody').getElementsByTagName('tr');
+      const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
       console.log(rows);
       return true;
     }
