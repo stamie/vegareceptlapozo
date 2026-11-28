@@ -760,3 +760,22 @@ tbody tr:not(:last-child) {
     font-size: 11px;
     font-weight: bold;
 }
+.error {
+  border: 2px solid #C8432B;
+  background-color: #FBECE8;
+  color: #7A2213;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(200, 67, 43, 0.2);
+}
+
+.error:focus {
+  border-color: #9E2F1C;
+  box-shadow: 0 0 0 3px rgba(200, 67, 43, 0.3);
+}
+
+.error-message {
+  color: #B83821;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 4px;
+}

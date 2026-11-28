@@ -201,7 +201,6 @@ async function loadReceptek() {
       const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
       if (rows.length == 0)
         return false;
-      console.log(rows);
       return true;
     }
 
@@ -209,18 +208,18 @@ async function loadReceptek() {
       const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
       if (rows.length == 0)
         return false;
-      console.log(rows);
       return true;
     }
 
     if (receptForm) {
       receptMenteseGomb.addEventListener("click", async (e) => {
-        if(!isKategoriakOk()){
-          document.getElementById('kategoriak').classList.add('error');
-          return;
-        }
-        if( !isAlapanyagokOk()){
-          document.getElementById('alapanyagok').classList.add('error');
+        if (!isKategoriakOk() || !isAlapanyagokOk()) {
+          if (!isKategoriakOk()) {
+            document.getElementById('kategoriak').classList.add('error');
+          }
+          if (!isAlapanyagokOk()) {
+            document.getElementById('alapanyagok').classList.add('error');
+          }
           return;
         }
 
