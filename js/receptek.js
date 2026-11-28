@@ -197,8 +197,29 @@ async function loadReceptek() {
       }
     }
 
+    function isKategoriakOk() {
+      const rows = document.getElementById('kategoriak').getElementsByTagName('tbody').getElementsByTagName('tr');
+      console.log(rows);
+      return true;
+    }
+
+    function isAlapanyagokOk() {
+      const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody').getElementsByTagName('tr');
+      console.log(rows);
+      return true;
+    }
+
     if (receptForm) {
       receptMenteseGomb.addEventListener("click", async (e) => {
+        if(!isKategoriakOk()){
+          document.getElementById('kategoriak').classList.add('error');
+          return;
+        }
+        if( !isAlapanyagokOk()){
+          document.getElementById('alapanyagok').classList.add('error');
+          return;
+        }
+
         e.preventDefault();
         let kategoriak_ = {};
         kategoriak_ = Array.from(
