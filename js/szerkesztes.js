@@ -29,23 +29,26 @@ async function szerkesztes() {
           newBtn.textContent = '+ Új Recept';
           mainNav.appendChild(newBtn);
         }
+        if (!document.querySelector("#bongeszes")) {
+          let newBtn = document.createElement('a');
+          newBtn.href = "/";
+          newBtn.id = "bongeszes";
+          newBtn.className = "nav-link active";
+          newBtn.textContent = 'Receptek böngészése';
+          mainNav.appendChild(newBtn);
+        }
 
-        newBtn = document.createElement('a');
-        newBtn.href = "/";
-        newBtn.id = "nav-link active";
-        newBtn.className = "nav-link active";
-        newBtn.textContent = 'Receptek böngészése';
-        mainNav.appendChild(newBtn);
-
-        newBtn = document.createElement('button');
-        newBtn.onclick = () => {
-          localStorage.removeItem('token');
-          window.location.reload();
-        };
-        newBtn.id = "btn-logout";
-        newBtn.className = "btn-logout";
-        newBtn.textContent = 'Kilépés';
-        mainNav.appendChild(newBtn);
+        if (!document.querySelector("#btn-logout")) {
+          let newBtn = document.createElement('button');
+          newBtn.onclick = () => {
+            localStorage.removeItem('token');
+            window.location.reload();
+          };
+          newBtn.id = "btn-logout";
+          newBtn.className = "btn-logout";
+          newBtn.textContent = 'Kilépés';
+          mainNav.appendChild(newBtn);
+        }
       }
 
       return { ready: true };
