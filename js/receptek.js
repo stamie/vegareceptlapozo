@@ -308,7 +308,7 @@ async function loadReceptek() {
   }
   modalClose.addEventListener("click", () => {
     modal.classList.remove("active");
-    if (modalTitle.textContent == "Sikeresen mentve!") {
+    if (modalDescription.textContent == "Sikeresen mentve!") {
       window.location.reload();
     }
   });
