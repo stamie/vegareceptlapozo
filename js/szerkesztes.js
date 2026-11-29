@@ -20,26 +20,20 @@ async function szerkesztes() {
       if (mainNav == undefined || mainNav == null)
         return { ready: true };
 
-      let newBtn = document.getElementById("btn-new-recipe");
-      if (newBtn != undefined && newBtn != null)
-        return { ready: true };
-
-      newBtn = document.createElement('a');
-      newBtn.href = "/";
-      newBtn.id = "nav-link active";
-      newBtn.className = "nav-link active";
-      newBtn.textContent = 'Receptek böngészése';
-      mainNav.appendChild(newBtn);
-      
       if (eredmeny.user != null) {
-        newBtn = document.createElement('a');
+        let newBtn = document.createElement('a');
         newBtn.href = "./feltoltes.html";
         newBtn.id = "btn-new-recipe";
         newBtn.className = "btn-new-recipe";
         newBtn.textContent = '+ Új Recept';
         mainNav.appendChild(newBtn);
 
-
+        newBtn = document.createElement('a');
+        newBtn.href = "/";
+        newBtn.id = "nav-link active";
+        newBtn.className = "nav-link active";
+        newBtn.textContent = 'Receptek böngészése';
+        mainNav.appendChild(newBtn);
 
         newBtn = document.createElement('button');
         newBtn.onclick = () => {
