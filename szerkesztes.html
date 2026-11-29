@@ -30,7 +30,7 @@
       <!-- Fejléc -->
       <div id="header-container"></div>
 
-      <h1>Új Recept Feltöltése</h1>
+      <h1>Recept Szerkesztése</h1>
 
       <form id="receptForm">
         <!-- Recept neve -->
@@ -170,8 +170,8 @@
             await kategoriakJs.loadKategoriak();
             const alapanyagokJs = await import("./js/alapanyag.js");
             await alapanyagokJs.loadAlapanyagok();
-            const receptekJs = await import("./js/receptek.js");
-            await receptekJs.loadReceptek();
+            const receptekJs = await import("./js/szerkesztes.js");
+            await receptekJs.szerkesztes();
             
           } else {
             console.log("A szerver nem válaszol.");
