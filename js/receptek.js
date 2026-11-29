@@ -264,12 +264,7 @@ async function loadReceptek() {
 
           const eredmeny = await response.json();
           console.log("Szerver válasza:", eredmeny);
-          if (eredmeny.success == true) {
-            alert("Sikeres mentés!");
-          } else {
-            alert("Sikertelen mentés!");
-          }
-
+          saveModal(eredmeny, adat.nev);
         } catch (error) {
           console.error("Hiba a küldés során:", error);
           alert("Hiba történt a mentés során. Kérlek próbáld újra!");
@@ -291,5 +286,22 @@ async function loadReceptek() {
       });
     }
   }
+  const modal = document.getElementById("receptModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalTags = document.getElementById("modalTags");
+  const modalSource = document.getElementById("modalSource");
+  const modalDescription = document.getElementById("modalDescription");
+  const modalClose = document.getElementById("modalClose");
+  function saveModal(result, nev) {
+    modalTitle.textContent = nev;
+
+    modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
+    modal.classList.add("active");
+
+  }
+  modalClose.addEventListener("click", () => {
+    modal.classList.remove("active");
+    window.location.reload();
+  });
 }
 export { loadReceptek };
