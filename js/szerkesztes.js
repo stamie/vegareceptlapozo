@@ -21,12 +21,14 @@ async function szerkesztes() {
         return { ready: true };
 
       if (eredmeny.user != null) {
-        let newBtn = document.createElement('a');
-        newBtn.href = "./feltoltes.html";
-        newBtn.id = "btn-new-recipe";
-        newBtn.className = "btn-new-recipe";
-        newBtn.textContent = '+ Új Recept';
-        mainNav.appendChild(newBtn);
+        if (!document.querySelector(".btn-new-recipe")) {
+          let newBtn = document.createElement('a');
+          newBtn.href = "./feltoltes.html";
+          newBtn.id = "btn-new-recipe";
+          newBtn.className = "btn-new-recipe";
+          newBtn.textContent = '+ Új Recept';
+          mainNav.appendChild(newBtn);
+        }
 
         newBtn = document.createElement('a');
         newBtn.href = "/";
