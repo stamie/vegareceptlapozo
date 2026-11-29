@@ -22,7 +22,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/style-new.css" />
+    <link rel="stylesheet" href="./css/style.css" />
     <script src="./js/load-header.js"></script>
   </head>
   <body>
@@ -168,10 +168,11 @@
             console.log("A szerver elérhető!");
             const kategoriakJs = await import("./js/kategoriak.js");
             await kategoriakJs.loadKategoriak();
-            const receptekJs = await import("./js/receptek.js");
-            await receptekJs.loadReceptek();
             const alapanyagokJs = await import("./js/alapanyag.js");
             await alapanyagokJs.loadAlapanyagok();
+            const receptekJs = await import("./js/receptek.js");
+            await receptekJs.loadReceptek();
+            
           } else {
             console.log("A szerver nem válaszol.");
           }
