@@ -197,8 +197,34 @@ async function loadReceptek() {
       }
     }
 
+    function isKategoriakOk() {
+      const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+      if (rows.length == 0)
+        return false;
+      return true;
+    }
+
+    function isAlapanyagokOk() {
+      const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+      if (rows.length == 0)
+        return false;
+      return true;
+    }
+
     if (receptForm) {
       receptMenteseGomb.addEventListener("click", async (e) => {
+        if (!isKategoriakOk() || !isAlapanyagokOk()) {
+          if (!isKategoriakOk()) {
+            document.getElementById('kategoriak').classList.add('error');
+            errorModal('Kategóriát nem adtál meg!');
+          }
+          if (!isAlapanyagokOk()) {
+            document.getElementById('alapanyagok').classList.add('error');
+            errorModal('Alapanyagot nem adtál meg!');
+          }
+          return;
+        }
+
         e.preventDefault();
         let kategoriak_ = {};
         kategoriak_ = Array.from(
@@ -240,12 +266,7 @@ async function loadReceptek() {
 
           const eredmeny = await response.json();
           console.log("Szerver válasza:", eredmeny);
-          if (eredmeny.success == true) {
-            alert("Sikeres mentés!");
-          } else {
-            alert("Sikertelen mentés!");
-          }
-
+          saveModal(eredmeny, adat.nev);
         } catch (error) {
           console.error("Hiba a küldés során:", error);
           alert("Hiba történt a mentés során. Kérlek próbáld újra!");
@@ -267,5 +288,29 @@ async function loadReceptek() {
       });
     }
   }
+  const modal = document.getElementById("receptModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalTags = document.getElementById("modalTags");
+  const modalSource = document.getElementById("modalSource");
+  const modalDescription = document.getElementById("modalDescription");
+  const modalClose = document.getElementById("modalClose");
+  function saveModal(result, nev) {
+    modalTitle.textContent = nev;
+    modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
+    modal.classList.add("active");
+  }
+  function errorModal(errorStr) {
+    modalTitle.textContent = 'Hiányos recept megadása';
+    modalDescription.textContent = errorStr;
+    modal.classList.add("active");
+
+
+  }
+  modalClose.addEventListener("click", () => {
+    modal.classList.remove("active");
+    if (modalDescription.textContent == "Sikeresen mentve!") {
+      window.location.reload();
+    }
+  });
 }
 export { loadReceptek };
