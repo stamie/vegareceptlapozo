@@ -290,6 +290,7 @@ textarea:focus {
     justify-content: center;
     gap: 6px;
     transition: all 0.2s ease;
+    width: 100%;
 }
 
 .btn-edit:hover {
