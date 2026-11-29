@@ -324,10 +324,11 @@ function renderRecipes(recipes) {
     btnView.addEventListener("click", () => {
       openModal(recipe._id);
     });
+    if (userToken){
     const btnEdit = card.querySelector(".btn-edit");
     btnEdit.addEventListener("click", () => {
       window.location.href = "/szerkesztes.html?id="+recipe._id;
-    });
+    });}
     
     receptekLista.appendChild(card);
   });
