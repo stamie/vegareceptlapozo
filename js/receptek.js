@@ -216,9 +216,11 @@ async function loadReceptek() {
         if (!isKategoriakOk() || !isAlapanyagokOk()) {
           if (!isKategoriakOk()) {
             document.getElementById('kategoriak').classList.add('error');
+            errorModal('Kategóriát nem adtál meg!');
           }
           if (!isAlapanyagokOk()) {
             document.getElementById('alapanyagok').classList.add('error');
+            errorModal('Alapanyagot nem adtál meg!');
           }
           return;
         }
@@ -294,14 +296,21 @@ async function loadReceptek() {
   const modalClose = document.getElementById("modalClose");
   function saveModal(result, nev) {
     modalTitle.textContent = nev;
-
     modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
     modal.classList.add("active");
+  }
+  function errorModal(errorStr) {
+    modalTitle.textContent = 'Hiányos recept megadása';
+    modalDescription.textContent = errorStr;
+    modal.classList.add("active");
+
 
   }
   modalClose.addEventListener("click", () => {
     modal.classList.remove("active");
-    window.location.reload();
+    if (modalTitle.textContent == "Sikeresen mentve!") {
+      window.location.reload();
+    }
   });
 }
 export { loadReceptek };
