@@ -227,8 +227,9 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("button").lastChild();
-            btnDel.addEventListener('click', () => {
+            let btnDel = tbody.querySelector("button");
+            if (btnDel.length > 0)       
+            btnDel[btnDel.length-1].addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
 
