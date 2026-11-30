@@ -227,10 +227,10 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("button");
+            let btnDel = tbody.querySelector("button").lastElementChild;
             btnDel.addEventListener('click', () => {
               console.log('ok');
-              btnDel.parentElement.remove();
+              btnDel.parentElement.parentElement.remove();
 
             });
           });
