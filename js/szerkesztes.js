@@ -14,6 +14,8 @@ const alapanyagokUrl = "https://node-receptek.onrender.com/data/alapanyagok";
 const kategoriakUrl = "https://node-receptek.onrender.com/data/kategoriak";
 const receptMenteseGomb = document.getElementById("recept_mentese");
 async function szerkesztes() {
+  const params = new URLSearchParams(window.location.search);
+  const Id = params.get("id");
   if (alapanyagSelect) {
     fetch(alapanyagokUrl)
       .then((response) => response.json())
@@ -96,6 +98,7 @@ async function szerkesztes() {
         alapanyagok: Array.from(
           alapanyagTbody?.querySelectorAll("tr") || [],
         ).map((row) => ({
+          id: Id,
           kod: row.dataset.kod || "",
           nev:
             row.dataset.nev ||
@@ -137,8 +140,7 @@ async function szerkesztes() {
     if (userToken) {
       header["Authorization"] = `Bearer ${userToken}`;
     }
-    const params = new URLSearchParams(window.location.search);
-    const Id = params.get("id");
+
     const eredmeny = await fetch("https://node-receptek.onrender.com/data/receptek/" + Id, {
       method: "GET",
       headers: header,
