@@ -130,6 +130,12 @@ async function szerkesztes() {
       }
     });
   }
+  const modal = document.getElementById("receptModal");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalTags = document.getElementById("modalTags");
+  const modalSource = document.getElementById("modalSource");
+  const modalDescription = document.getElementById("modalDescription");
+  const modalClose = document.getElementById("modalClose");
   function saveModal(result, nev) {
     modalTitle.textContent = nev;
     modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
