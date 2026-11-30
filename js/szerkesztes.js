@@ -129,7 +129,11 @@ async function szerkesztes() {
       }
     });
   }
-
+  function saveModal(result, nev) {
+    modalTitle.textContent = nev;
+    modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
+    modal.classList.add("active");
+  }
   try {
     const userToken = localStorage.getItem("token");
     console.log("User token:", userToken);
