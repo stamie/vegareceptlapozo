@@ -242,9 +242,15 @@ async function szerkesztes() {
 
               const nevCell = document.createElement("td");
               nevCell.textContent = selectedOption.textContent.trim();
+              const delButton = document.createElement("td");
+              const delButton_ = document.createElement("button");
+              delButton_.type = 'button';
+              delButton_.textContent = 'X Törlés';
 
+              delButton.appendChild(delButton_);
 
               tr.appendChild(nevCell);
+              tr.appendChild(delButton);
               alapanyagTbody.appendChild(tr);
             });
           }
