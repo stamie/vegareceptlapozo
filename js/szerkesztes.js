@@ -220,6 +220,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
+            delButton_.id = val.kod;
             delButton_.textContent = 'X Törlés';
 
             delButton.appendChild(delButton_);
@@ -227,7 +228,13 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
+            let btnDel = tbody.querySelector("#alapanyagok #"+val.kod); console.log(btnDel);
+                 
+            btnDel.addEventListener('click', () => {
+              console.log('ok');
+              btnDel.parentElement.parentElement.remove();
 
+            });
           });
 
         }
@@ -244,6 +251,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
+            delButton_.id = val.kod;
             delButton_.textContent = 'X Törlés';
 
             delButton.appendChild(delButton_);
@@ -251,6 +259,13 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
+            let btnDel = tbody.querySelector("#kategoriak #"+val.kod); console.log(btnDel);
+                 
+            btnDel.addEventListener('click', () => {
+              console.log('ok');
+              btnDel.parentElement.parentElement.remove();
+
+            });
 
           });
 
