@@ -21,24 +21,32 @@ async function szerkesztes() {
         return { ready: true };
 
       if (eredmeny.user != null) {
-        if (!document.querySelector(".btn-new-recipe")) {
-          let newBtn = document.createElement('a');
-          newBtn.href = "./feltoltes.html";
-          newBtn.id = "btn-new-recipe";
-          newBtn.className = "btn-new-recipe";
-          newBtn.textContent = '+ Új Recept';
-          await mainNav.appendChild(newBtn);
-        }
-        if (!document.querySelector("#bongeszes")) {
-          let newBtn = document.createElement('a');
-          newBtn.href = "/";
-          newBtn.id = "bongeszes";
-          newBtn.className = "nav-link active";
-          newBtn.textContent = 'Receptek böngészése';
-          await mainNav.appendChild(newBtn);
-        }
+        let ret1 = async function () {
+          if (!document.querySelector(".btn-new-recipe")) {
+            let newBtn = document.createElement('a');
+            newBtn.href = "./feltoltes.html";
+            newBtn.id = "btn-new-recipe";
+            newBtn.className = "btn-new-recipe";
+            newBtn.textContent = '+ Új Recept';
+            await mainNav.appendChild(newBtn);
+            return true;
+          }
+          return false;
 
-        if (!document.querySelector("#btn-logout")) {
+        };
+        let ret2 = async function () {
+          if (!document.querySelector("#bongeszes")) {
+            let newBtn = document.createElement('a');
+            newBtn.href = "/";
+            newBtn.id = "bongeszes";
+            newBtn.className = "nav-link active";
+            newBtn.textContent = 'Receptek böngészése';
+            await mainNav.appendChild(newBtn);
+            return true;
+          } return false;
+        };
+
+        if (!document.querySelector("#btn-logout") && ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
             localStorage.removeItem('token');
@@ -47,7 +55,7 @@ async function szerkesztes() {
           newBtn.id = "btn-logout";
           newBtn.className = "btn-logout";
           newBtn.textContent = 'Kilépés';
-          await mainNav.appendChild(newBtn);
+          mainNav.appendChild(newBtn);
         }
       }
 
