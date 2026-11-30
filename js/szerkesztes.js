@@ -35,7 +35,7 @@ async function szerkesztes() {
 
         };
         let ret2 = async function () {
-          if (!document.querySelector("#bongeszes")) {
+          if (ret1) {
             let newBtn = document.createElement('a');
             newBtn.href = "/";
             newBtn.id = "bongeszes";
@@ -46,7 +46,7 @@ async function szerkesztes() {
           } return false;
         };
 
-        if (!document.querySelector("#btn-logout") && ret1 && ret2) {
+        if (ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
             localStorage.removeItem('token');
