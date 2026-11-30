@@ -141,6 +141,14 @@ async function szerkesztes() {
     modalDescription.textContent = result.success ? "Sikeresen mentve!" : "A mentés sikertelen!";
     modal.classList.add("active");
   }
+  modalClose.addEventListener("click", () => {
+    modal.classList.remove("active");
+    if (modalDescription.textContent !== "Sikeresen mentve!") {
+      window.location.reload();
+    } else {
+      window.location.href = "/";
+    }
+  });
   try {
     const userToken = localStorage.getItem("token");
     console.log("User token:", userToken);
