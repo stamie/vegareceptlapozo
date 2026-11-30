@@ -101,6 +101,140 @@ async function szerkesztes() {
         }
       }
       console.log(eredmeny);
+      if (eredmeny.data[0]) {
+        const recept = eredmeny.data[0];
+        document.getElementById('nev').value = recept.nev ?? "";
+        document.getElementById('recept_forrasa').value = recept.forrasa ?? "";
+        document.getElementById('recept_link').value = recept.link ?? "";
+        document.getElementById('recept').value = recept.recept ?? "";
+
+        if (Array.isArray(recept.kategoriak)) {
+          let tbody = kategoriaTbody;
+          let tomb = recept.kategoriak;
+          tomb.forEach(val => {
+            const tr = document.createElement("tr");
+            tr.dataset.kod = val.kod;
+            tr.dataset.nev = val.nev;
+
+            const nevCell = document.createElement("td");
+            nevCell.textContent = val.nev;
+
+            tr.appendChild(nevCell);
+            kategoriaTbody.appendChild(tr);
+
+          });
+
+        }
+        ujKategoriaGomb.addEventListener("click", () => {
+          const ujKategoriaNev = kategoriaKereso.value.trim();
+          if (!ujKategoriaNev) {
+            return;
+          }
+
+          const ujOption = document.createElement("option");
+          ujOption.value = ujKategoriaNev
+            .toLowerCase()
+            .trim()
+            .slice(0, 4)
+            .trim()
+            .replace(/\s+/g, "_");
+          ujOption.textContent = ujKategoriaNev;
+          ujOption.selected = true;
+          kategoriaSelect.appendChild(ujOption);
+
+          Array.from(kategoriaSelect.options).forEach((opcio) => {
+            opcio.style.display = "block";
+          });
+        });
+        /***alapanyag hozzáadása begin */
+        ujAlapanyagGomb.addEventListener("click", () => {
+          const ujAlapanyagNev = alapanyagKereso.value.trim();
+          if (!ujAlapanyagNev) {
+            return;
+          }
+
+          const ujOption = document.createElement("option");
+          ujOption.value = ujAlapanyagNev
+            .toLowerCase()
+            .trim()
+            .slice(0, 4)
+            .trim()
+            .replace(/\s+/g, "_");
+          ujOption.textContent = ujAlapanyagNev;
+          ujOption.selected = true;
+          alapanyagSelect.appendChild(ujOption);
+
+          Array.from(alapanyagSelect.options).forEach((opcio) => {
+            opcio.style.display = "block";
+          });
+        });
+        /***alapanyag hozzáadása end*/
+        if (kategoriaHozzadasa && kategoriaSelect && kategoriaTbody) {
+          kategoriaHozzadasa.addEventListener("click", () => {
+            const selectedOption = kategoriaSelect.selectedOptions[0];
+            if (!selectedOption || !selectedOption.value) {
+              return;
+            }
+
+            const existingRow = Array.from(
+              kategoriaTbody.querySelectorAll("tr"),
+            ).find((row) => row.dataset.kod === selectedOption.value);
+
+            if (existingRow) {
+              return;
+            }
+
+            const tr = document.createElement("tr");
+            tr.dataset.kod = selectedOption.value;
+            tr.dataset.nev = selectedOption.textContent.trim();
+
+            const nevCell = document.createElement("td");
+            nevCell.textContent = selectedOption.textContent.trim();
+
+            tr.appendChild(nevCell);
+            kategoriaTbody.appendChild(tr);
+          });
+          ujKategoriaGomb.addEventListener("click", () => {
+            const ujKategoriaNev = kategoriaKereso.value.trim();
+            if (!ujKategoriaNev) {
+              return;
+            }
+
+            Array.from(kategoriaSelect.options).forEach((opcio) => {
+              opcio.style.display = "block";
+            });
+          });
+
+          if (alapanyagHozzadasa && alapanyagSelect && alapanyagTbody) {
+            alapanyagHozzadasa.addEventListener("click", () => {
+              const selectedOption = alapanyagSelect.selectedOptions[0];
+              if (!selectedOption || !selectedOption.value) {
+                return;
+              }
+
+              const existingRow = Array.from(
+                alapanyagTbody.querySelectorAll("tr"),
+              ).find((row) => row.dataset.kod === selectedOption.value);
+
+              if (existingRow) {
+                return;
+              }
+
+              const tr = document.createElement("tr");
+              tr.dataset.kod = selectedOption.value;
+              tr.dataset.nev = selectedOption.textContent.trim();
+
+              const nevCell = document.createElement("td");
+              nevCell.textContent = selectedOption.textContent.trim();
+
+
+              tr.appendChild(nevCell);
+              alapanyagTbody.appendChild(tr);
+            });
+          }
+        }
+
+      }
       return { ready: true };
     } else {
       return { ready: false };
@@ -110,6 +244,7 @@ async function szerkesztes() {
     console.log(error);
     return { ready: false };
   }
+
 }
 export { szerkesztes };
 
