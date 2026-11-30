@@ -35,17 +35,14 @@ async function szerkesztes() {
 
         };
         let ret2 = async function () {
-          if (ret1) {
             let newBtn = document.createElement('a');
             newBtn.href = "/";
             newBtn.id = "bongeszes";
             newBtn.className = "nav-link active";
             newBtn.textContent = 'Receptek böngészése';
-            await mainNav.appendChild(newBtn);
-            return true;
-          } return false;
+            return await mainNav.appendChild(newBtn)? true: false;
         };
-        console.log (ret2);
+        console.log (ret2.call());
         if (ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
