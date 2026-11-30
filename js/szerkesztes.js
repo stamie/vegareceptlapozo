@@ -27,7 +27,7 @@ async function szerkesztes() {
           newBtn.id = "btn-new-recipe";
           newBtn.className = "btn-new-recipe";
           newBtn.textContent = '+ Új Recept';
-          mainNav.appendChild(newBtn);
+          await mainNav.appendChild(newBtn);
         }
         if (!document.querySelector("#bongeszes")) {
           let newBtn = document.createElement('a');
@@ -35,7 +35,7 @@ async function szerkesztes() {
           newBtn.id = "bongeszes";
           newBtn.className = "nav-link active";
           newBtn.textContent = 'Receptek böngészése';
-          mainNav.appendChild(newBtn);
+          await mainNav.appendChild(newBtn);
         }
 
         if (!document.querySelector("#btn-logout")) {
@@ -47,7 +47,7 @@ async function szerkesztes() {
           newBtn.id = "btn-logout";
           newBtn.className = "btn-logout";
           newBtn.textContent = 'Kilépés';
-          mainNav.appendChild(newBtn);
+          await mainNav.appendChild(newBtn);
         }
       }
 
