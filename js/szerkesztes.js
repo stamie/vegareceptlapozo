@@ -107,7 +107,30 @@ async function szerkesztes() {
         document.getElementById('recept_forrasa').value = recept.forrasa ?? "";
         document.getElementById('recept_link').value = recept.link ?? "";
         document.getElementById('recept').value = recept.recept ?? "";
+        if (Array.isArray(recept.alapanyagok)) {
+          let tbody = alapanyagTbody;
+          let tomb = recept.alapanyagok;
+          tomb.forEach(val => {
+            const tr = document.createElement("tr");
+            tr.dataset.kod = val.kod;
+            tr.dataset.nev = val.nev;
 
+            const nevCell = document.createElement("td");
+            nevCell.textContent = val.nev;
+            const delButton = document.createElement("td");
+            const delButton_ = document.createElement("button");
+            delButton_.type = 'button';
+            delButton_.textContent = 'X Törlés';
+
+            delButton.appendChild(delButton_);
+
+            tr.appendChild(nevCell);
+            tr.appendChild(delButton);
+            tbody.appendChild(tr);
+
+          });
+
+        }
         if (Array.isArray(recept.kategoriak)) {
           let tbody = kategoriaTbody;
           let tomb = recept.kategoriak;
@@ -127,7 +150,7 @@ async function szerkesztes() {
 
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
-            kategoriaTbody.appendChild(tr);
+            tbody.appendChild(tr);
 
           });
 
