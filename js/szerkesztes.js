@@ -52,7 +52,7 @@ async function szerkesztes() {
           mainNav.appendChild(newBtn);
         }
       }
-
+      console.log(eredmeny);
       return { ready: true };
     } else {
       return { ready: false };
