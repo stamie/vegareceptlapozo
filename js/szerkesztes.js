@@ -220,6 +220,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
+            delButton_.id = val.kod;
             delButton_.textContent = 'X Törlés';
 
             delButton.appendChild(delButton_);
@@ -227,9 +228,9 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("button"); console.log(btnDel);
-            if (btnDel.length > 0)       
-            btnDel[btnDel.length-1].addEventListener('click', () => {
+            let btnDel = tbody.querySelector("#"+val.kod); console.log(btnDel);
+                 
+            btnDel.addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
 
