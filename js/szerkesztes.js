@@ -9,8 +9,10 @@ const kategoriaKereso = document.getElementById("kategoria_kereso");
 const kategoriaSelect = document.getElementById("kategoriak_select");
 const alapanyagTbody = document.querySelector("#alapanyagok tbody");
 const kategoriaTbody = document.querySelector("#kategoriak tbody");
+const url = "https://node-receptek.onrender.com/data/receptek/update";
 const alapanyagokUrl = "https://node-receptek.onrender.com/data/alapanyagok";
 const kategoriakUrl = "https://node-receptek.onrender.com/data/kategoriak";
+const receptMenteseGomb = document.getElementById("recept_mentese");
 async function szerkesztes() {
   if (alapanyagSelect) {
     fetch(alapanyagokUrl)
@@ -48,6 +50,83 @@ async function szerkesztes() {
         console.error("Hiba az kategoriák lekérésekor:", error);
       });
   }
+  function isKategoriakOk() {
+    const rows = document.getElementById('kategoriak').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    if (rows.length == 0)
+      return false;
+    return true;
+  }
+
+  function isAlapanyagokOk() {
+    const rows = document.getElementById('alapanyagok').getElementsByTagName('tbody')[0].getElementsByTagName('tr');
+    if (rows.length == 0)
+      return false;
+    return true;
+  }
+
+  if (receptForm) {
+    receptMenteseGomb.addEventListener("click", async (e) => {
+      if (!isKategoriakOk() || !isAlapanyagokOk()) {
+        if (!isKategoriakOk()) {
+          document.getElementById('kategoriak').classList.add('error');
+          errorModal('Kategóriát nem adtál meg!');
+        }
+        if (!isAlapanyagokOk()) {
+          document.getElementById('alapanyagok').classList.add('error');
+          errorModal('Alapanyagot nem adtál meg!');
+        }
+        return;
+      }
+
+      e.preventDefault();
+      let kategoriak_ = {};
+      kategoriak_ = Array.from(
+        kategoriaTbody?.querySelectorAll("tr") || [],
+      ).map((row) => ({
+        kod: row.dataset.kod || "",
+        nev:
+          row.dataset.nev ||
+          row.querySelector("td")?.textContent?.trim() ||
+          "",
+      }));
+      const adat = {
+        nev: document.getElementById("nev")?.value || "",
+        kategoriak: kategoriak_,
+
+        alapanyagok: Array.from(
+          alapanyagTbody?.querySelectorAll("tr") || [],
+        ).map((row) => ({
+          kod: row.dataset.kod || "",
+          nev:
+            row.dataset.nev ||
+            row.querySelector("td")?.textContent?.trim() ||
+            "",
+        })),
+        recept: document.getElementById("recept")?.value || "",
+        forrasa: document.getElementById("recept_forrasa")?.value || "",
+        link: document.getElementById("recept_link")?.value || "",
+      };
+      try {
+        const token = localStorage.getItem('token');
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(adat),
+        });
+
+        const eredmeny = await response.json();
+        console.log("Szerver válasza:", eredmeny);
+        saveModal(eredmeny, adat.nev);
+      } catch (error) {
+        console.error("Hiba a küldés során:", error);
+        alert("Hiba történt a mentés során. Kérlek próbáld újra!");
+      }
+    });
+  }
+
   try {
     const userToken = localStorage.getItem("token");
     console.log("User token:", userToken);
