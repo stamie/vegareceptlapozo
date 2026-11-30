@@ -38,7 +38,7 @@ async function szerkesztes() {
           return await mainNav.appendChild(newBtn) ? true : false;
         };
         
-        if (ret1.call() && ret2.call()) {
+        if (await ret2.call()) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
             localStorage.removeItem('token');
