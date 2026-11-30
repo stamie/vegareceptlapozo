@@ -37,7 +37,7 @@ async function szerkesztes() {
           newBtn.textContent = 'Receptek böngészése';
           return await mainNav.appendChild(newBtn) ? true : false;
         };
-        console.log(ret2.call());
+        
         if (ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
