@@ -10,11 +10,13 @@ async function szerkesztes() {
     if (userToken) {
       header["Authorization"] = `Bearer ${userToken}`;
     }
-    const eredmeny = await fetch("https://node-receptek.onrender.com", {
+    const params = new URLSearchParams(window.location.search);
+    const Id = params.get("id");
+    const eredmeny = await fetch("https://node-receptek.onrender.com/data/receptek/"+Id, {
       method: "GET",
       headers: header,
     }).then((response) => response.json());
-    if (eredmeny.message == "Hello, World!") {
+    if (eredmeny.success == true) {
       let mainNav = document.querySelector(".main-nav");
 
       if (mainNav == undefined || mainNav == null)
