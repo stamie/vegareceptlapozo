@@ -766,3 +766,30 @@ tbody tr:not(:last-child) {
   font-weight: 600;
   margin-top: 4px;
 }
+.btn-edit {
+    background-color: var(--subtle-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-edit:hover {
+    background-color: #e7ede8;
+    border-color: var(--primary);
+    color: var(--primary-hover);
+}
+
+.btn-edit:active {
+    transform: scale(0.98);
+}

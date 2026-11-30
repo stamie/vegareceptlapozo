@@ -285,11 +285,30 @@ function renderRecipes(recipes) {
     receptekLista.innerHTML = `<div class="no-results">Nincs a keresésnek megfelelő recept.</div>`;
     return;
   }
-
+  const userToken = localStorage.getItem("token");
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
-
+    
     card.className = "recipe-card";
+    if (userToken)
+    card.innerHTML = `
+        <div class="recipe-body">
+          <h3 class="recipe-title">${recipe.nev}</h3>
+          <div class="tags">
+            ${recipe.kategoriak.map((k) => `<span class="tag tag-category">${k.nev}</span>`).join("")}
+            ${recipe.alapanyagok.map((a) => `<span class="tag">${a.nev}</span>`).join("")}
+          </div>
+          ${recipe.forras ? `<div class="recipe-source">Forrás: ${recipe.link ? `<a href="${recipe.link}" target="_blank">${recipe.forras}</a>` : recipe.forras}</div>` : ""}
+          <button class="btn-view" data-id="${recipe._id}">Recept megtekintése</button>
+          <button type="button" class="btn-edit" data-id="${recipe._id}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+            </svg>
+            Szerkesztés
+          </button>
+        </div>
+      `;
+    else
     card.innerHTML = `
         <div class="recipe-body">
           <h3 class="recipe-title">${recipe.nev}</h3>
@@ -305,6 +324,12 @@ function renderRecipes(recipes) {
     btnView.addEventListener("click", () => {
       openModal(recipe._id);
     });
+    if (userToken){
+    const btnEdit = card.querySelector(".btn-edit");
+    btnEdit.addEventListener("click", () => {
+      window.location.href = "/szerkesztes.html?id="+recipe._id;
+    });}
+    
     receptekLista.appendChild(card);
   });
 }

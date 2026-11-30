@@ -26,9 +26,6 @@
 
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/modal.css" />
-    <!--- <link rel="stylesheet" href="./css/style-1.css" />
-    <link rel="stylesheet" href="./css/style-2.css" />
-    <link rel="stylesheet" href="./css/style-3.css" /> -->
     <script src="./js/load-header.js"></script>
   </head>
   <body>
@@ -146,6 +143,7 @@
             console.log("A szerver elérhető!");
             const keresoJs = await import("./js/kereso.js");
             await keresoJs.loadKereso(); // Meghívjuk a default exportált függvényt
+        
           } else {
             console.log("A szerver nem válaszol.");
           }
