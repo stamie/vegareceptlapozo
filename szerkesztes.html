@@ -166,12 +166,13 @@
 
           if (isNodeReady.ready) {
             console.log("A szerver elérhető!");
+            const receptekJs = await import("./js/szerkesztes.js");
+            await receptekJs.szerkesztes();
             const kategoriakJs = await import("./js/kategoriak.js");
             await kategoriakJs.loadKategoriak();
             const alapanyagokJs = await import("./js/alapanyag.js");
             await alapanyagokJs.loadAlapanyagok();
-            const receptekJs = await import("./js/szerkesztes.js");
-            await receptekJs.szerkesztes();
+            
             
           } else {
             console.log("A szerver nem válaszol.");
