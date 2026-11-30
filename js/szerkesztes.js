@@ -120,6 +120,7 @@ async function szerkesztes() {
             nevCell.textContent = val.nev;
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
+            delButton_.type = 'button';
             delButton_.textContent = 'X Törlés';
 
             delButton.appendChild(delButton_);
