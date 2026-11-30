@@ -22,27 +22,22 @@ async function szerkesztes() {
 
       if (eredmeny.user != null) {
         let ret1 = async function () {
-          if (!document.querySelector(".btn-new-recipe")) {
-            let newBtn = document.createElement('a');
-            newBtn.href = "./feltoltes.html";
-            newBtn.id = "btn-new-recipe";
-            newBtn.className = "btn-new-recipe";
-            newBtn.textContent = '+ Új Recept';
-            await mainNav.appendChild(newBtn);
-            return true;
-          }
-          return false;
-
+          let newBtn = document.createElement('a');
+          newBtn.href = "./feltoltes.html";
+          newBtn.id = "btn-new-recipe";
+          newBtn.className = "btn-new-recipe";
+          newBtn.textContent = '+ Új Recept';
+          return await mainNav.appendChild(newBtn) ? true : false;
         };
         let ret2 = async function () {
-            let newBtn = document.createElement('a');
-            newBtn.href = "/";
-            newBtn.id = "bongeszes";
-            newBtn.className = "nav-link active";
-            newBtn.textContent = 'Receptek böngészése';
-            return await mainNav.appendChild(newBtn)? true: false;
+          let newBtn = document.createElement('a');
+          newBtn.href = "/";
+          newBtn.id = "bongeszes";
+          newBtn.className = "nav-link active";
+          newBtn.textContent = 'Receptek böngészése';
+          return await mainNav.appendChild(newBtn) ? true : false;
         };
-        console.log (ret2.call());
+        console.log(ret2.call());
         if (ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
