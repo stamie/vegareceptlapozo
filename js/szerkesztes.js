@@ -92,6 +92,7 @@ async function szerkesztes() {
           "",
       }));
       const adat = {
+        id: Id,
         nev: document.getElementById("nev")?.value || "",
         kategoriak: kategoriak_,
 
