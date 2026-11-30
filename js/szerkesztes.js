@@ -45,7 +45,7 @@ async function szerkesztes() {
             return true;
           } return false;
         };
-
+        console.log (ret2);
         if (ret1 && ret2) {
           let newBtn = document.createElement('button');
           newBtn.onclick = () => {
