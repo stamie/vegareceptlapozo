@@ -454,7 +454,7 @@ textarea:focus {
 
 /* --- Form és Kártya stílusok a feltöltő oldalhoz --- */
 .form-container {
-    max-width: 768px !important;
+    max-width: 850px !important;
     background-color: var(--card-bg);
     border-radius: 20px;
     box-shadow: 0 10px 25px -5px rgba(44, 53, 49, 0.08);
