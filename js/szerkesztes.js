@@ -220,7 +220,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.className = 'btn-delete';
+            delButton_.className = 'btn-delete-icon';
             delButton_.id = 'alapanyag_'+val.kod;
             delButton_.textContent = 'X Törlés';
 
@@ -385,7 +385,7 @@ async function szerkesztes() {
               const delButton = document.createElement("td");
               const delButton_ = document.createElement("button");
               delButton_.type = 'button';
-              delButton_.className = 'btn-delete';
+              delButton_.className = 'btn-delete-icon';
            
               delButton_.textContent = 'X Törlés';
 
