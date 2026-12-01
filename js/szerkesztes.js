@@ -334,6 +334,7 @@ async function szerkesztes() {
             }
 
             const tr = document.createElement("tr");
+            const kod = selectedOption.value.replace(/\s+/g, "_");
             tr.dataset.kod = selectedOption.value;
             tr.dataset.nev = selectedOption.textContent.trim();
 
@@ -345,7 +346,7 @@ async function szerkesztes() {
             delButton_.type = 'button';
             delButton_.className = 'btn-delete-icon';
             delButton_.textContent = 'X';
-            delButton_.id = 'kategoria_' + selectedOption.value;
+            delButton_.id = 'kategoria_' + kod;
 
             delButton.appendChild(delButton_);
 
@@ -353,7 +354,7 @@ async function szerkesztes() {
             tr.appendChild(delButton);
 
             kategoriaTbody.appendChild(tr);
-            let btnDel = kategoriaTbody.querySelector("#kategoriak #kategoria_" + selectedOption.value); console.log(btnDel);
+            let btnDel = kategoriaTbody.querySelector("#kategoriak #kategoria_" + kod); console.log(btnDel);
 
             btnDel.addEventListener('click', () => {
               console.log('ok');
@@ -388,6 +389,7 @@ async function szerkesztes() {
               }
 
               const tr = document.createElement("tr");
+              const kod = selectedOption.value.replace(/\s+/g, "_");
               tr.dataset.kod = selectedOption.value;
               tr.dataset.nev = selectedOption.textContent.trim();
 
@@ -397,7 +399,7 @@ async function szerkesztes() {
               const delButton_ = document.createElement("button");
               delButton_.type = 'button';
               delButton_.className = 'btn-delete-icon';
-              delButton_.id = 'alapanyag_' + selectedOption.value;
+              delButton_.id = 'alapanyag_' + kod;
 
               delButton_.textContent = 'X';
 
@@ -406,7 +408,7 @@ async function szerkesztes() {
               tr.appendChild(nevCell);
               tr.appendChild(delButton);
               alapanyagTbody.appendChild(tr);
-              let btnDel = alapanyagTbody.querySelector("#alapanyagok #alapanyag_" + selectedOption.value); console.log(btnDel);
+              let btnDel = alapanyagTbody.querySelector("#alapanyagok #alapanyag_" + kod); console.log(btnDel);
 
               btnDel.addEventListener('click', () => {
                 console.log('ok');
