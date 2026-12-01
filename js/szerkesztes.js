@@ -341,7 +341,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.textContent = 'X Törlés';
+            delButton_.textContent = 'X';
 
             delButton.appendChild(delButton_);
 
@@ -387,7 +387,7 @@ async function szerkesztes() {
               delButton_.type = 'button';
               delButton_.className = 'btn-delete-icon';
            
-              delButton_.textContent = 'X Törlés';
+              delButton_.textContent = 'X';
 
               delButton.appendChild(delButton_);
 
