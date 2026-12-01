@@ -345,6 +345,7 @@ async function szerkesztes() {
             delButton_.type = 'button';
             delButton_.className = 'btn-delete-icon';
             delButton_.textContent = 'X';
+            delButton_.id = 'kategoria_' + selectedOption.value;
 
             delButton.appendChild(delButton_);
 
@@ -352,7 +353,7 @@ async function szerkesztes() {
             tr.appendChild(delButton);
 
             kategoriaTbody.appendChild(tr);
-            let btnDel = kategoriaTbody.querySelector("#alapanyagok #alapanyag_" + selectedOption.value); console.log(btnDel);
+            let btnDel = kategoriaTbody.querySelector("#kategoriak #kategoria_" + selectedOption.value); console.log(btnDel);
 
             btnDel.addEventListener('click', () => {
               console.log('ok');
@@ -396,6 +397,7 @@ async function szerkesztes() {
               const delButton_ = document.createElement("button");
               delButton_.type = 'button';
               delButton_.className = 'btn-delete-icon';
+              delButton_.id = 'alapanyag_' + selectedOption.value;
 
               delButton_.textContent = 'X';
 
