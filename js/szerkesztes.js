@@ -13,31 +13,34 @@ const url = "https://node-receptek.onrender.com/data/receptek/update";
 const alapanyagokUrl = "https://node-receptek.onrender.com/data/alapanyagok";
 const kategoriakUrl = "https://node-receptek.onrender.com/data/kategoriak";
 const receptMenteseGomb = document.getElementById("recept_mentese");
+const params = new URLSearchParams(window.location.search);
+const Id = params.get("id");
+function deleteRecept() {
+  const token = localStorage.getItem('token');
+  fetch(`https://node-receptek.onrender.com/data/receptek/delete/${Id}`, {
+    method: "DELETE",
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.success) {
+        alert("A recept sikeresen törölve!");
+        window.location.href = "/";
+      } else {
+        alert("Hiba történt a recept törlése során.");
+      }
+    })
+    .catch((error) => {
+      console.error("Hiba a recept törlése során:", error);
+      alert("Hiba történt a recept törlése során.");
+    });
+}
 async function szerkesztes() {
   const params = new URLSearchParams(window.location.search);
   const Id = params.get("id");
-  function deleteRecept() {
-    const token = localStorage.getItem('token');
-    fetch(`https://node-receptek.onrender.com/data/receptek/delete/${Id}`, {
-      method: "DELETE",
-      headers: {
-        'Authorization': `Bearer ${token}`
-      }
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.success) {
-          alert("A recept sikeresen törölve!");
-          window.location.href = "/";
-        } else {
-          alert("Hiba történt a recept törlése során.");
-        }
-      })
-      .catch((error) => {
-        console.error("Hiba a recept törlése során:", error);
-        alert("Hiba történt a recept törlése során.");
-      });
-  }
+
   if (alapanyagSelect) {
     fetch(alapanyagokUrl)
       .then((response) => response.json())
@@ -243,7 +246,7 @@ async function szerkesztes() {
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
             delButton_.className = 'btn-delete-icon';
-            delButton_.id = 'alapanyag_'+val.kod;
+            delButton_.id = 'alapanyag_' + val.kod;
             delButton_.textContent = 'X';
 
             delButton.appendChild(delButton_);
@@ -251,8 +254,8 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("#alapanyagok #alapanyag_"+val.kod); console.log(btnDel);
-                 
+            let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+
             btnDel.addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
@@ -274,7 +277,7 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.id = 'kategoria_'+val.kod;
+            delButton_.id = 'kategoria_' + val.kod;
             delButton_.className = 'btn-delete-icon';
             delButton_.textContent = 'X';
 
@@ -283,8 +286,8 @@ async function szerkesztes() {
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("#kategoriak #kategoria_"+val.kod); console.log(btnDel);
-                 
+            let btnDel = tbody.querySelector("#kategoriak #kategoria_" + val.kod); console.log(btnDel);
+
             btnDel.addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
@@ -372,6 +375,13 @@ async function szerkesztes() {
             tr.appendChild(delButton);
 
             kategoriaTbody.appendChild(tr);
+            let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+
+            btnDel.addEventListener('click', () => {
+              console.log('ok');
+              btnDel.parentElement.parentElement.remove();
+
+            });
           });
           ujKategoriaGomb.addEventListener("click", () => {
             const ujKategoriaNev = kategoriaKereso.value.trim();
@@ -409,7 +419,7 @@ async function szerkesztes() {
               const delButton_ = document.createElement("button");
               delButton_.type = 'button';
               delButton_.className = 'btn-delete-icon';
-           
+
               delButton_.textContent = 'X';
 
               delButton.appendChild(delButton_);
@@ -417,6 +427,13 @@ async function szerkesztes() {
               tr.appendChild(nevCell);
               tr.appendChild(delButton);
               alapanyagTbody.appendChild(tr);
+              let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+
+              btnDel.addEventListener('click', () => {
+                console.log('ok');
+                btnDel.parentElement.parentElement.remove();
+
+              });
             });
           }
         }
@@ -433,5 +450,5 @@ async function szerkesztes() {
   }
 
 }
-export { szerkesztes };
+export { szerkesztes, deleteRecept };
 
