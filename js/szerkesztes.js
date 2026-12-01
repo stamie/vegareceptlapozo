@@ -13,9 +13,11 @@ const url = "https://node-receptek.onrender.com/data/receptek/update";
 const alapanyagokUrl = "https://node-receptek.onrender.com/data/alapanyagok";
 const kategoriakUrl = "https://node-receptek.onrender.com/data/kategoriak";
 const receptMenteseGomb = document.getElementById("recept_mentese");
+
 async function szerkesztes() {
   const params = new URLSearchParams(window.location.search);
   const Id = params.get("id");
+
   if (alapanyagSelect) {
     fetch(alapanyagokUrl)
       .then((response) => response.json())
@@ -220,16 +222,17 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.id = val.kod;
-            delButton_.textContent = 'X Törlés';
+            delButton_.className = 'btn-delete-icon';
+            delButton_.id = 'alapanyag_' + val.kod;
+            delButton_.textContent = 'X';
 
             delButton.appendChild(delButton_);
 
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("#alapanyagok #"+val.kod); console.log(btnDel);
-                 
+            let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+
             btnDel.addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
@@ -251,16 +254,17 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.id = val.kod;
-            delButton_.textContent = 'X Törlés';
+            delButton_.id = 'kategoria_' + val.kod;
+            delButton_.className = 'btn-delete-icon';
+            delButton_.textContent = 'X';
 
             delButton.appendChild(delButton_);
 
             tr.appendChild(nevCell);
             tr.appendChild(delButton);
             tbody.appendChild(tr);
-            let btnDel = tbody.querySelector("#kategoriak #"+val.kod); console.log(btnDel);
-                 
+            let btnDel = tbody.querySelector("#kategoriak #kategoria_" + val.kod); console.log(btnDel);
+
             btnDel.addEventListener('click', () => {
               console.log('ok');
               btnDel.parentElement.parentElement.remove();
@@ -330,6 +334,7 @@ async function szerkesztes() {
             }
 
             const tr = document.createElement("tr");
+            const kod = selectedOption.value.replace(/\s+/g, "_");
             tr.dataset.kod = selectedOption.value;
             tr.dataset.nev = selectedOption.textContent.trim();
 
@@ -339,7 +344,9 @@ async function szerkesztes() {
             const delButton = document.createElement("td");
             const delButton_ = document.createElement("button");
             delButton_.type = 'button';
-            delButton_.textContent = 'X Törlés';
+            delButton_.className = 'btn-delete-icon';
+            delButton_.textContent = 'X';
+            delButton_.id = 'kategoria_' + kod;
 
             delButton.appendChild(delButton_);
 
@@ -347,6 +354,13 @@ async function szerkesztes() {
             tr.appendChild(delButton);
 
             kategoriaTbody.appendChild(tr);
+            let btnDel = kategoriaTbody.querySelector("#kategoriak #kategoria_" + kod); console.log(btnDel);
+
+            btnDel.addEventListener('click', () => {
+              console.log('ok');
+              btnDel.parentElement.parentElement.remove();
+
+            });
           });
           ujKategoriaGomb.addEventListener("click", () => {
             const ujKategoriaNev = kategoriaKereso.value.trim();
@@ -375,6 +389,7 @@ async function szerkesztes() {
               }
 
               const tr = document.createElement("tr");
+              const kod = selectedOption.value.replace(/\s+/g, "_");
               tr.dataset.kod = selectedOption.value;
               tr.dataset.nev = selectedOption.textContent.trim();
 
@@ -383,13 +398,23 @@ async function szerkesztes() {
               const delButton = document.createElement("td");
               const delButton_ = document.createElement("button");
               delButton_.type = 'button';
-              delButton_.textContent = 'X Törlés';
+              delButton_.className = 'btn-delete-icon';
+              delButton_.id = 'alapanyag_' + kod;
+
+              delButton_.textContent = 'X';
 
               delButton.appendChild(delButton_);
 
               tr.appendChild(nevCell);
               tr.appendChild(delButton);
               alapanyagTbody.appendChild(tr);
+              let btnDel = alapanyagTbody.querySelector("#alapanyagok #alapanyag_" + kod); console.log(btnDel);
+
+              btnDel.addEventListener('click', () => {
+                console.log('ok');
+                btnDel.parentElement.parentElement.remove();
+
+              });
             });
           }
         }

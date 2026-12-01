@@ -1,206 +1,208 @@
 <!doctype html>
 <html lang="hu">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recept feltöltése - Vega Recept Lapozó</title>
-    <!-- Alapértelmezett favicon a böngésző fülekhez -->
-    <link rel="icon" href="/img/favicon.ico" sizes="any" />
-    <!-- Modern PNG favicon (32x32 px) -->
-    <link
-      rel="icon"
-      href="/img/favicon-32x32.png"
-      type="image/png"
-      sizes="32x32"
-    />
-    <!-- Apple Touch Icon iOS eszközökhöz (Főképernyőre mentéskor) -->
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./css/style.css" />
-    <script src="./js/load-header.js"></script>
-  </head>
-  <body>
-    <div class="container form-container">
-      <!-- Fejléc -->
-      <div id="header-container"></div>
 
-      <h1>Recept Szerkesztése</h1>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recept feltöltése - Vega Recept Lapozó</title>
+  <!-- Alapértelmezett favicon a böngésző fülekhez -->
+  <link rel="icon" href="/img/favicon.ico" sizes="any" />
+  <!-- Modern PNG favicon (32x32 px) -->
+  <link rel="icon" href="/img/favicon-32x32.png" type="image/png" sizes="32x32" />
+  <!-- Apple Touch Icon iOS eszközökhöz (Főképernyőre mentéskor) -->
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="./js/load-header.js"></script>
+  <script>
+    function deleteRecept() {
+      const params = new URLSearchParams(window.location.search);
+      const Id = params.get("id");
+      const token = localStorage.getItem('token');
+      fetch(`https://node-receptek.onrender.com/data/receptek/delete/${Id}`, {
+        method: "DELETE",
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.success) {
+            alert("A recept sikeresen törölve!");
+            window.location.href = "/";
+          } else {
+            alert("Hiba történt a recept törlése során.");
+          }
+        })
+        .catch((error) => {
+          console.error("Hiba a recept törlése során:", error);
+          alert("Hiba történt a recept törlése során.");
+        });
+    }
+  </script>
 
-      <form id="receptForm">
-        <!-- Recept neve -->
+</head>
+
+<body>
+  <div class="container form-container">
+    <!-- Fejléc -->
+    <div id="header-container"></div>
+
+    <h1>Recept Szerkesztése</h1>
+
+    <form id="receptForm">
+      <!-- Recept neve -->
+      <div class="form-group">
+        <label for="nev">Recept neve</label>
+        <input type="text" id="nev" placeholder="Pl.: Gyümölcsös piskóta" required />
+      </div>
+
+      <!-- Kategóriák kártya -->
+      <div class="section-card">
+        <div class="section-title">Kategóriák</div>
+
         <div class="form-group">
-          <label for="nev">Recept neve</label>
-          <input
-            type="text"
-            id="nev"
-            placeholder="Pl.: Gyümölcsös piskóta"
-            required
-          />
+          <input type="text" id="kategoria_kereso" placeholder="Keresés a kategóriák között..." />
         </div>
 
-        <!-- Kategóriák kártya -->
-        <div class="section-card">
-          <div class="section-title">Kategóriák</div>
-
-          <div class="form-group">
-            <input
-              type="text"
-              id="kategoria_kereso"
-              placeholder="Keresés a kategóriák között..."
-            />
-          </div>
-
-          <div class="btn-group">
-            <button type="button" id="uj_kategoria_gomb" class="btn-secondary">
-              + Új kategória
-            </button>
-          </div>
-
-          <div class="form-group">
-            <select id="kategoriak_select">
-              <option value="">Válasszon kategóriát</option>
-            </select>
-          </div>
-
-          <button type="button" id="kategoria_hozzadasa" class="btn-secondary">
-            Kategória hozzáadása
+        <div class="btn-group">
+          <button type="button" id="uj_kategoria_gomb" class="btn-secondary">
+            + Új kategória
           </button>
-
-          <table id="kategoriak">
-            <thead>
-              <tr>
-                <th colspan="2">Kategóriák</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Dinamikus kategória sorok -->
-            </tbody>
-          </table>
         </div>
 
-        <!-- Alapanyagok kártya -->
-        <div class="section-card">
-          <div class="section-title">Hozzávalók</div>
-
-          <div class="form-group">
-            <input
-              type="text"
-              id="alapanyag_kereso"
-              placeholder="Keresés az alapanyagok között..."
-            />
-          </div>
-
-          <div class="btn-group">
-            <button type="button" id="uj_alapanyag_gomb" class="btn-secondary">
-              + Új alapanyag
-            </button>
-          </div>
-
-          <div class="form-group">
-            <select id="alapanyagok_select">
-              <option value="">Válasszon alapanyagot</option>
-            </select>
-          </div>
-
-          <button type="button" id="alapanyag_hozzadasa" class="btn-secondary">
-            Hozzávaló hozzáadása
-          </button>
-
-          <table id="alapanyagok">
-            <thead>
-              <tr>
-                <th colspan="2">Hozzávaló</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- Dinamikus alapanyag sorok -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Forrás és Link mezők egy sorban -->
-        <div class="row">
-          <div class="form-group">
-            <label for="recept_forrasa">Recept forrása</label>
-            <input
-              type="text"
-              id="recept_forrasa"
-              placeholder="Pl.: Nagymama receptkönyve"
-            />
-          </div>
-
-          <div class="form-group">
-            <label for="recept_link">Recept linkje</label>
-            <input type="text" id="recept_link" placeholder="https://..." />
-          </div>
-        </div>
-
-        <!-- Recept leírása -->
         <div class="form-group">
-          <label for="recept">Megjegyzés</label>
-          <textarea
-            id="recept"
-            placeholder="Írd le a megjegyzéseidet..."
-          ></textarea>
+          <select id="kategoriak_select">
+            <option value="">Válasszon kategóriát</option>
+          </select>
         </div>
 
+        <button type="button" id="kategoria_hozzadasa" class="btn-secondary">
+          Kategória hozzáadása
+        </button>
+
+        <table id="kategoriak">
+          <thead>
+            <tr>
+              <th colspan="2">Kategóriák</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dinamikus kategória sorok -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Alapanyagok kártya -->
+      <div class="section-card">
+        <div class="section-title">Hozzávalók</div>
+
+        <div class="form-group">
+          <input type="text" id="alapanyag_kereso" placeholder="Keresés az alapanyagok között..." />
+        </div>
+
+        <div class="btn-group">
+          <button type="button" id="uj_alapanyag_gomb" class="btn-secondary">
+            + Új alapanyag
+          </button>
+        </div>
+
+        <div class="form-group">
+          <select id="alapanyagok_select">
+            <option value="">Válasszon alapanyagot</option>
+          </select>
+        </div>
+
+        <button type="button" id="alapanyag_hozzadasa" class="btn-secondary">
+          Hozzávaló hozzáadása
+        </button>
+
+        <table id="alapanyagok">
+          <thead>
+            <tr>
+              <th colspan="2">Hozzávaló</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dinamikus alapanyag sorok -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Forrás és Link mezők egy sorban -->
+      <div class="row">
+        <div class="form-group">
+          <label for="recept_forrasa">Recept forrása</label>
+          <input type="text" id="recept_forrasa" placeholder="Pl.: Nagymama receptkönyve" />
+        </div>
+
+        <div class="form-group">
+          <label for="recept_link">Recept linkje</label>
+          <input type="text" id="recept_link" placeholder="https://..." />
+        </div>
+      </div>
+
+      <!-- Recept leírása -->
+      <div class="form-group">
+        <label for="recept">Megjegyzés</label>
+        <textarea id="recept" placeholder="Írd le a megjegyzéseidet..."></textarea>
+      </div>
+      <div class="form-group-horizontal">
         <!-- Mentés gomb -->
         <button type="button" id="recept_mentese" class="btn-submit">
           Recept Mentése
         </button>
-      </form>
-    </div>
-    <div id="receptModal" class="modal-overlay">
-      <div class="modal">
-        <div class="modal-header">
-          <h2 id="modalTitle"></h2>
-          <button class="btn-close" id="modalClose">&times;</button>
-        </div>
-        <p id="modalSource" class="recipe-source"></p>
-        <hr
-          style="
+        <button type="button" class="btn-delete-danger" onclick="deleteRecept()">
+          ! Törlés
+        </button>
+      </div>
+    </form>
+  </div>
+  <div id="receptModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button class="btn-close" id="modalClose">&times;</button>
+      </div>
+      <p id="modalSource" class="recipe-source"></p>
+      <hr style="
             margin-bottom: 16px;
             border: 0;
             border-top: 1px solid var(--border-color);
-          "
-        />
-        <h4>Server válasza:</h4>
-        <p
-          id="modalDescription"
-          style="white-space: pre-line; line-height: 1.6; margin-top: 8px"
-        ></p>
-      </div>
+          " />
+      <h4>Server válasza:</h4>
+      <p id="modalDescription" style="white-space: pre-line; line-height: 1.6; margin-top: 8px"></p>
     </div>
-    <script type="module">
-      document.addEventListener("DOMContentLoaded", async () => {
-        try {
-          const module = await import("./js/load.js");
-          console.log("load.js sikeresen betöltve.");
-          const isNodeReady = await module.pendingNode();
+  </div>
+  <script type="module">
 
-          if (isNodeReady.ready) {
-            console.log("A szerver elérhető!");
-            const receptekJs = await import("./js/szerkesztes.js");
-            await receptekJs.szerkesztes();
-            const kategoriakJs = await import("./js/kategoriak.js");
-            await kategoriakJs.loadKategoriak();
-            const alapanyagokJs = await import("./js/alapanyag.js");
-            await alapanyagokJs.loadAlapanyagok();
-            
-            
-          } else {
-            console.log("A szerver nem válaszol.");
-          }
-        } catch (error) {
-          console.error("Hiba történt a betöltés során:", error);
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const module = await import("./js/load.js");
+        console.log("load.js sikeresen betöltve.");
+        const isNodeReady = await module.pendingNode();
+
+        if (isNodeReady.ready) {
+          console.log("A szerver elérhető!");
+          const receptekJs = await import("./js/szerkesztes.js");
+          await receptekJs.szerkesztes();
+          const kategoriakJs = await import("./js/kategoriak.js");
+          await kategoriakJs.loadKategoriak();
+          const alapanyagokJs = await import("./js/alapanyag.js");
+          await alapanyagokJs.loadAlapanyagok();
+
+
+        } else {
+          console.log("A szerver nem válaszol.");
         }
-      });
-    </script>
-  </body>
+      } catch (error) {
+        console.error("Hiba történt a betöltés során:", error);
+      }
+    });
+  </script>
+</body>
+
 </html>
