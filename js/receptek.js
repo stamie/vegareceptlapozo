@@ -122,6 +122,7 @@ async function loadReceptek() {
         }
 
         const tr = document.createElement("tr");
+        const kod = selectedOption.value.replace(/\s+/g, "_");
         tr.dataset.kod = selectedOption.value;
         tr.dataset.nev = selectedOption.textContent.trim();
 
@@ -129,7 +130,22 @@ async function loadReceptek() {
         nevCell.textContent = selectedOption.textContent.trim();
 
         tr.appendChild(nevCell);
+        const delButton = document.createElement("td");
+        const delButton_ = document.createElement("button");
+        delButton_.type = 'button';
+        delButton_.className = 'btn-delete-icon';
+        delButton_.id = 'kategoria_' + kod;
+        delButton_.textContent = 'X';
+        delButton.appendChild(delButton_);
+        tr.appendChild(delButton);
         kategoriaTbody.appendChild(tr);
+        let btnDel = kategoriaTbody.querySelector("#kategoriak #kategoria_" + kod);
+
+        btnDel.addEventListener('click', () => {
+          console.log('ok');
+          btnDel.parentElement.parentElement.remove();
+
+        });
       });
       ujKategoriaGomb.addEventListener("click", () => {
         const ujKategoriaNev = kategoriaKereso.value.trim();
@@ -158,41 +174,29 @@ async function loadReceptek() {
           }
 
           const tr = document.createElement("tr");
+          const kod = selectedOption.value.replace(/\s+/g, "_");
           tr.dataset.kod = selectedOption.value;
           tr.dataset.nev = selectedOption.textContent.trim();
 
           const nevCell = document.createElement("td");
           nevCell.textContent = selectedOption.textContent.trim();
-
-          /*
-        const mennyisegCell = document.createElement("td");
-        const mennyisegInput = document.createElement("input");
-        mennyisegInput.type = "number";
-        mennyisegInput.min = "0";
-        mennyisegInput.step = "0.1";
-        mennyisegInput.value = "1";
-        mennyisegInput.setAttribute("aria-label", "mennyiseg");
-        mennyisegCell.appendChild(mennyisegInput);
-
-        const egysegCell = document.createElement("td");
-        const egysegInput = document.createElement("select");
-        egysegInput.type = "text";
-        egysegInput.placeholder = "db";
-        egysegInput.setAttribute("aria-label", "egyseg");
-        const egysegOptions = ["db", "g", "kg", "l", "ml"];
-        egysegOptions.forEach((egyseg) => {
-          const option = document.createElement("option");
-          option.value = egyseg;
-          option.textContent = egyseg;
-          egysegInput.appendChild(option);
-        });
-        egysegCell.appendChild(egysegInput);
-        */
-
+          const delButton = document.createElement("td");
+          const delButton_ = document.createElement("button");
+          delButton_.type = 'button';
+          delButton_.className = 'btn-delete-icon';
+          delButton_.id = 'alapanyag_' + kod;
+          delButton_.textContent = 'X';
+          delButton.appendChild(delButton_);
           tr.appendChild(nevCell);
-          // tr.appendChild(mennyisegCell);
-          // tr.appendChild(egysegCell);
+          tr.appendChild(delButton);
           alapanyagTbody.appendChild(tr);
+          let btnDel = alapanyagTbody.querySelector("#alapanyagok #alapanyag_" + kod); console.log(btnDel);
+
+          btnDel.addEventListener('click', () => {
+            console.log('ok');
+            btnDel.parentElement.parentElement.remove();
+
+          });
         });
       }
     }
