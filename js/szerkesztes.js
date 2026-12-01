@@ -352,7 +352,7 @@ async function szerkesztes() {
             tr.appendChild(delButton);
 
             kategoriaTbody.appendChild(tr);
-            let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+            let btnDel = kategoriaTbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
 
             btnDel.addEventListener('click', () => {
               console.log('ok');
@@ -404,7 +404,7 @@ async function szerkesztes() {
               tr.appendChild(nevCell);
               tr.appendChild(delButton);
               alapanyagTbody.appendChild(tr);
-              let btnDel = tbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
+              let btnDel = alapanyagTbody.querySelector("#alapanyagok #alapanyag_" + val.kod); console.log(btnDel);
 
               btnDel.addEventListener('click', () => {
                 console.log('ok');
