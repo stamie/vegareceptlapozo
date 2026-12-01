@@ -16,6 +16,28 @@ const receptMenteseGomb = document.getElementById("recept_mentese");
 async function szerkesztes() {
   const params = new URLSearchParams(window.location.search);
   const Id = params.get("id");
+  function deleteRecept() {
+    const token = localStorage.getItem('token');
+    fetch(`https://node-receptek.onrender.com/data/receptek/delete/${Id}`, {
+      method: "DELETE",
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          alert("A recept sikeresen törölve!");
+          window.location.href = "/";
+        } else {
+          alert("Hiba történt a recept törlése során.");
+        }
+      })
+      .catch((error) => {
+        console.error("Hiba a recept törlése során:", error);
+        alert("Hiba történt a recept törlése során.");
+      });
+  }
   if (alapanyagSelect) {
     fetch(alapanyagokUrl)
       .then((response) => response.json())
