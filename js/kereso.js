@@ -217,7 +217,7 @@ async function loadKereso() {
   }
   async function fetchPage(pageNum, limit) {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
-    await fetch("https://node-receptek.onrender.com/data/receptek", {
+    return await fetch("https://node-receptek.onrender.com/data/receptek", {
       method: "GET",
       headers: header,
     })
