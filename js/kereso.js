@@ -355,47 +355,47 @@ function renderRecipes(recipes) {
 
     receptekLista.appendChild(card);
   });
-
-  async function loadMore() {
-    if (isLoading || !hasMore) return;
-    isLoading = true;
-    statusEl.textContent = 'Betöltés...';
-
-    try {
-      const data = await fetchPage(page, pageSize);
-      renderRecipes(data.items);
-      hasMore = data.hasMore;
-      page += 1;
-
-      if (!hasMore) {
-        statusEl.textContent = 'Nincs több elem.';
-        observer.disconnect();
-      } else {
-        statusEl.textContent = '';
-      }
-    } catch (err) {
-      console.error(err);
-      statusEl.textContent = 'Hiba történt a betöltés során.';
-    } finally {
-      isLoading = false;
-    }
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        loadMore();
-      }
-    },
-    {
-      root: null,
-      rootMargin: '200px', // 200px-szel az alja előtt már előtölt
-      threshold: 0
-    }
-  );
-
-  observer.observe(sentinelEl);
-  loadMore(); // Első oldal azonnali betöltése
 }
+async function loadMore() {
+  if (isLoading || !hasMore) return;
+  isLoading = true;
+  statusEl.textContent = 'Betöltés...';
+
+  try {
+    const data = await fetchPage(page, pageSize);
+    renderRecipes(data.items);
+    hasMore = data.hasMore;
+    page += 1;
+
+    if (!hasMore) {
+      statusEl.textContent = 'Nincs több elem.';
+      observer.disconnect();
+    } else {
+      statusEl.textContent = '';
+    }
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = 'Hiba történt a betöltés során.';
+  } finally {
+    isLoading = false;
+  }
+}
+const observer = new IntersectionObserver(
+  (entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      loadMore();
+    }
+  },
+  {
+    root: null,
+    rootMargin: '200px', // 200px-szel az alja előtt már előtölt
+    threshold: 0
+  }
+);
+
+observer.observe(sentinelEl);
+loadMore(); // Első oldal azonnali betöltése
+
 window.openModal = openModal;
 export { loadKereso, openModal };
 
