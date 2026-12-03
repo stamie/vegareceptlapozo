@@ -208,28 +208,29 @@ async function loadKereso() {
     filterRecipes();
     console.log(alapanyagok_)
   });
-  let userToken = localStorage.getItem("token");
-  let header = {
-    "Content-Type": "application/json",
-  };
-  if (userToken) {
-    header["Authorization"] = `Bearer ${userToken}`;
-  }
+
+//}
+let userToken = localStorage.getItem("token");
+let header = {
+  "Content-Type": "application/json",
+};
+if (userToken) {
+  header["Authorization"] = `Bearer ${userToken}`;
 }
-  async function fetchAll() {
-    // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
-    return await fetch("https://node-receptek.onrender.com/data/receptek", {
-      method: "GET",
-      headers: header,
+async function fetchAll() {
+  // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
+  return await fetch("https://node-receptek.onrender.com/data/receptek", {
+    method: "GET",
+    headers: header,
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      receptek = data.data;
+      maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
+      hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     })
-      .then((response) => response.json())
-      .then((data) => {
-        receptek = data.data;
-        maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
-        hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
-      })
-      .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
-  }
+    .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
+}
 
 async function fetchPage(page, pageSize) {
   await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
@@ -396,7 +397,7 @@ const observer = new IntersectionObserver(
 
 observer.observe(sentinelEl);
 loadMore(); // Első oldal azonnali betöltése
-
+}
 window.openModal = openModal;
 export { loadKereso, openModal };
 
