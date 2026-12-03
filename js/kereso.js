@@ -215,9 +215,9 @@ async function loadKereso() {
   if (userToken) {
     header["Authorization"] = `Bearer ${userToken}`;
   }
-  function fetchPage(pageNum, limit) {
+  async function fetchPage(pageNum, limit) {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
-    fetch("https://node-receptek.onrender.com/data/receptek", {
+    await fetch("https://node-receptek.onrender.com/data/receptek", {
       method: "GET",
       headers: header,
     })
