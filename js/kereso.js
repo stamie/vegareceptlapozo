@@ -215,7 +215,7 @@ async function loadKereso() {
   if (userToken) {
     header["Authorization"] = `Bearer ${userToken}`;
   }
-  async function fetchPage(pageNum, limit) {
+  async function fetchAll() {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
     return await fetch("https://node-receptek.onrender.com/data/receptek", {
       method: "GET",
@@ -223,21 +223,25 @@ async function loadKereso() {
     })
       .then((response) => response.json())
       .then((data) => {
-        const start = (pageNum - 1) * limit;
-        if (start >= maxItems) {
-          resolve({ items: [], hasMore: false });
-          return;
-        }
-
-        const end = Math.min(start + limit, maxItems);
         receptek = data.data;
         maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
-        resolve({ items: receptek.slice(start, end), hasMore: end < maxItems }); // Visszaadjuk a recepteket és a hasMore értékét
+        hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
       })
       .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
   }
 }
-
+async function fetchPage(page, pageSize) {
+  await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+  // Ellenőrizzük, hogy van-e még betölthető adat
+  if (start >= maxItems) {
+    return { items: [], hasMore: false };
+  } else {
+    const items = receptek.slice(start, end);
+    return { items, hasMore: end < maxItems };
+  }
+}
 function openModal(recipeId) {
   const recipe = receptek.find((r) => r._id === recipeId);
   if (recipe) {
