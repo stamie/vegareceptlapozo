@@ -215,6 +215,7 @@ async function loadKereso() {
   if (userToken) {
     header["Authorization"] = `Bearer ${userToken}`;
   }
+}
   async function fetchAll() {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
     return await fetch("https://node-receptek.onrender.com/data/receptek", {
@@ -229,7 +230,7 @@ async function loadKereso() {
       })
       .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
   }
-}
+
 async function fetchPage(page, pageSize) {
   await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
   const start = (page - 1) * pageSize;
