@@ -397,7 +397,8 @@ const observer = new IntersectionObserver(
 
 observer.observe(sentinelEl);
 loadMore(); // Első oldal azonnali betöltése
-}
+
 window.openModal = openModal;
-export { loadKereso, openModal };
+}
+export { loadKereso };
 
