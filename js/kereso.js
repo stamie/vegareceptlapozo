@@ -24,8 +24,7 @@ let kategoriak = [];
 let alapanyagok = [];
 let kategoriak_ = [];
 let alapanyagok_ = [];
-async function loadKereso() {
-  console.log("loadKereso() called");
+
 class CustomMultiSelect {
   constructor(elementId, options, onChangeCallback = null) {
     this.container = document.getElementById(elementId);
@@ -156,11 +155,8 @@ class CustomMultiSelect {
   }
 }
 
-
-
-
-
-
+async function loadKereso() {
+  console.log("loadKereso() called");
   modalClose.addEventListener("click", () => modal.classList.remove("active"));
 
   // Eseményfigyelők a szűréshez
