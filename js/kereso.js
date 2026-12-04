@@ -1,6 +1,4 @@
 const keresoNev = document.getElementById("kereso_nev");
-const szuroKategoria = document.getElementById("szuro_kategoria");
-const szuroAlapanyag = document.getElementById("szuro_alapanyag");
 let receptekLista = document.getElementById("receptek_lista");
 
 // Modal elemek
@@ -193,6 +191,7 @@ async function loadKereso() {
     console.log('Kiválasztott kategóriák:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
     kategoriak_ = selected;
+    receptekLista.innerHTML = "";
     filterRecipes();
     console.log(kategoriak_);
   });
@@ -201,6 +200,7 @@ async function loadKereso() {
     console.log('Kiválasztott alapanyagok:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
     alapanyagok_ = selected;
+    receptekLista.innerHTML = "";
     filterRecipes();
     console.log(alapanyagok_)
   });
@@ -299,13 +299,6 @@ function filterRecipes() {
 
 // Kártya megjelenítő függvény (példa)
 function renderRecipes(recipes) {
-  /*receptekLista.innerHTML = "";
-
-  if (recipes.length === 0) {
-    receptekLista.innerHTML = `<div class="no-results">Nincs a keresésnek megfelelő recept.</div>`;
-    return;
-  }
-    */
   const userToken = localStorage.getItem("token");
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
