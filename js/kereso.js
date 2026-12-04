@@ -303,12 +303,13 @@ function filterRecipes() {
 
 // Kártya megjelenítő függvény (példa)
 function renderRecipes(recipes) {
-  receptekLista.innerHTML = "";
+  /*receptekLista.innerHTML = "";
 
   if (recipes.length === 0) {
     receptekLista.innerHTML = `<div class="no-results">Nincs a keresésnek megfelelő recept.</div>`;
     return;
   }
+    */
   const userToken = localStorage.getItem("token");
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
