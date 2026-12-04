@@ -192,6 +192,10 @@ async function loadKereso() {
     // Itt hívhatod meg a szűrő függvényedet!
     kategoriak_ = selected;
     receptekLista.innerHTML = "";
+    end = 0;
+    maxItems = 0;
+    hasMore = true;
+    page = 1;
     filterRecipes();
     console.log(kategoriak_);
   });
@@ -201,6 +205,10 @@ async function loadKereso() {
     // Itt hívhatod meg a szűrő függvényedet!
     alapanyagok_ = selected;
     receptekLista.innerHTML = "";
+    end = 0;
+    maxItems = 0;
+    hasMore = true;
+    page = 1;
     filterRecipes();
     console.log(alapanyagok_)
   });
@@ -291,7 +299,10 @@ function filterRecipes() {
     const matchesAlapanyag = (matchesAlapanyagok === alapanyagok_.length);
     matchesKategoriak = 0;
     matchesAlapanyagok = 0;
-    return matchesNev && matchesKategoria && matchesAlapanyag;
+    const ret = matchesNev && matchesKategoria && matchesAlapanyag;
+    maxItems = filteredRecipes.length; // Frissítjük a maxItems értékét a szűrt receptek számával
+    hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
+    return ret;
   });
 
   renderRecipes(filteredRecipes);
