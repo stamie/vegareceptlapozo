@@ -1,6 +1,4 @@
 const keresoNev = document.getElementById("kereso_nev");
-const szuroKategoria = document.getElementById("szuro_kategoria");
-const szuroAlapanyag = document.getElementById("szuro_alapanyag");
 let receptekLista = document.getElementById("receptek_lista");
 
 // Modal elemek
@@ -155,12 +153,8 @@ class CustomMultiSelect {
   }
 }
 
-
-
 async function loadKereso() {
   console.log("loadKereso() called");
-
-
   modalClose.addEventListener("click", () => modal.classList.remove("active"));
 
   // Eseményfigyelők a szűréshez
@@ -197,7 +191,10 @@ async function loadKereso() {
     console.log('Kiválasztott kategóriák:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
     kategoriak_ = selected;
-    filterRecipes();
+    receptekLista.innerHTML = "";
+    
+    page = 1;
+    fetchPage(page, pageSize);
     console.log(kategoriak_);
   });
 
@@ -205,7 +202,9 @@ async function loadKereso() {
     console.log('Kiválasztott alapanyagok:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
     alapanyagok_ = selected;
-    filterRecipes();
+    receptekLista.innerHTML = "";
+    page = 1;
+    fetchPage(page, pageSize);
     console.log(alapanyagok_)
   });
 
@@ -226,14 +225,16 @@ async function fetchAll() {
     .then((response) => response.json())
     .then((data) => {
       receptek = data.data;
+
       maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
-      hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
+      //hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     })
     .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
 }
 
 async function fetchPage(page, pageSize) {
   await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
+  filterRecipes(); // Alkalmazzuk a szűrést az összes receptre
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
   // Ellenőrizzük, hogy van-e még betölthető adat
@@ -295,7 +296,10 @@ function filterRecipes() {
     const matchesAlapanyag = (matchesAlapanyagok === alapanyagok_.length);
     matchesKategoriak = 0;
     matchesAlapanyagok = 0;
-    return matchesNev && matchesKategoria && matchesAlapanyag;
+    const ret = matchesNev && matchesKategoria && matchesAlapanyag;
+    maxItems = ret.length; // Frissítjük a maxItems értékét a szűrt receptek számával
+    //hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
+    return ret;
   });
 
   renderRecipes(filteredRecipes);
@@ -303,13 +307,6 @@ function filterRecipes() {
 
 // Kártya megjelenítő függvény (példa)
 function renderRecipes(recipes) {
-  /*receptekLista.innerHTML = "";
-
-  if (recipes.length === 0) {
-    receptekLista.innerHTML = `<div class="no-results">Nincs a keresésnek megfelelő recept.</div>`;
-    return;
-  }
-    */
   const userToken = localStorage.getItem("token");
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
