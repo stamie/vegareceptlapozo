@@ -24,7 +24,8 @@ let kategoriak = [];
 let alapanyagok = [];
 let kategoriak_ = [];
 let alapanyagok_ = [];
-
+async function loadKereso() {
+  console.log("loadKereso() called");
 class CustomMultiSelect {
   constructor(elementId, options, onChangeCallback = null) {
     this.container = document.getElementById(elementId);
@@ -157,16 +158,15 @@ class CustomMultiSelect {
 
 
 
-async function loadKereso() {
-  console.log("loadKereso() called");
+
 
 
   modalClose.addEventListener("click", () => modal.classList.remove("active"));
 
   // Eseményfigyelők a szűréshez
   keresoNev.addEventListener("input", filterRecipes);
-  // szuroKategoria.addEventListener("change", filterRecipes);
-  // szuroAlapanyag.addEventListener("change", filterRecipes);
+  szuroKategoria.addEventListener("change", filterRecipes);
+  szuroAlapanyag.addEventListener("change", filterRecipes);
 
   fetch("https://node-receptek.onrender.com/data/kategoriak")
     .then((response) => response.json())
