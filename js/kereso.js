@@ -297,7 +297,7 @@ function filterRecipes() {
     matchesKategoriak = 0;
     matchesAlapanyagok = 0;
     const ret = matchesNev && matchesKategoria && matchesAlapanyag;
-    maxItems = filteredRecipes.length; // Frissítjük a maxItems értékét a szűrt receptek számával
+    maxItems = ret.length; // Frissítjük a maxItems értékét a szűrt receptek számával
     //hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     return ret;
   });
