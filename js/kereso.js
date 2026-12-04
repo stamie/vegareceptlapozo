@@ -10,6 +10,14 @@ const modalTags = document.getElementById("modalTags");
 const modalSource = document.getElementById("modalSource");
 const modalDescription = document.getElementById("modalDescription");
 const modalClose = document.getElementById("modalClose");
+const sentinelEl = document.getElementById('sentinel');
+const statusEl = document.getElementById('status');
+
+let page = 1;
+const pageSize = 10;
+let maxItems = 0; // Szimulált végpont (pl. API hasMore / totalPages helyett)
+let isLoading = false;
+let hasMore = true;
 
 let receptek = [];
 let kategoriak = [];
@@ -200,26 +208,42 @@ async function loadKereso() {
     filterRecipes();
     console.log(alapanyagok_)
   });
-  let userToken = localStorage.getItem("token");
-  let header = {
-    "Content-Type": "application/json",
-  };
-  if (userToken) {
-    header["Authorization"] = `Bearer ${userToken}`;
-  }
+
+//}
+let userToken = localStorage.getItem("token");
+let header = {
+  "Content-Type": "application/json",
+};
+if (userToken) {
+  header["Authorization"] = `Bearer ${userToken}`;
+}
+async function fetchAll() {
   // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
-  fetch("https://node-receptek.onrender.com/data/receptek", {
+  return await fetch("https://node-receptek.onrender.com/data/receptek", {
     method: "GET",
     headers: header,
   })
     .then((response) => response.json())
     .then((data) => {
       receptek = data.data;
-      renderRecipes(receptek); // Kezdeti renderelés
+      maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
+      hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     })
     .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
 }
 
+async function fetchPage(page, pageSize) {
+  await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
+  const start = (page - 1) * pageSize;
+  const end = start + pageSize;
+  // Ellenőrizzük, hogy van-e még betölthető adat
+  if (start >= maxItems) {
+    return { items: [], hasMore: false };
+  } else {
+    const items = receptek.slice(start, end);
+    return { items, hasMore: end < maxItems };
+  }
+}
 function openModal(recipeId) {
   const recipe = receptek.find((r) => r._id === recipeId);
   if (recipe) {
@@ -279,19 +303,20 @@ function filterRecipes() {
 
 // Kártya megjelenítő függvény (példa)
 function renderRecipes(recipes) {
-  receptekLista.innerHTML = "";
+  /*receptekLista.innerHTML = "";
 
   if (recipes.length === 0) {
     receptekLista.innerHTML = `<div class="no-results">Nincs a keresésnek megfelelő recept.</div>`;
     return;
   }
+    */
   const userToken = localStorage.getItem("token");
   recipes.forEach((recipe) => {
     const card = document.createElement("div");
-    
+
     card.className = "recipe-card";
     if (userToken)
-    card.innerHTML = `
+      card.innerHTML = `
         <div class="recipe-body">
           <h3 class="recipe-title">${recipe.nev}</h3>
           <div class="tags">
@@ -309,7 +334,7 @@ function renderRecipes(recipes) {
         </div>
       `;
     else
-    card.innerHTML = `
+      card.innerHTML = `
         <div class="recipe-body">
           <h3 class="recipe-title">${recipe.nev}</h3>
           <div class="tags">
@@ -324,15 +349,57 @@ function renderRecipes(recipes) {
     btnView.addEventListener("click", () => {
       openModal(recipe._id);
     });
-    if (userToken){
-    const btnEdit = card.querySelector(".btn-edit");
-    btnEdit.addEventListener("click", () => {
-      window.location.href = "/szerkesztes.html?id="+recipe._id;
-    });}
-    
+    if (userToken) {
+      const btnEdit = card.querySelector(".btn-edit");
+      btnEdit.addEventListener("click", () => {
+        window.location.href = "/szerkesztes.html?id=" + recipe._id;
+      });
+    }
+
     receptekLista.appendChild(card);
   });
 }
+async function loadMore() {
+  if (isLoading || !hasMore) return;
+  isLoading = true;
+  statusEl.textContent = 'Betöltés...';
+
+  try {
+    const data = await fetchPage(page, pageSize);
+    renderRecipes(data.items);
+    hasMore = data.hasMore;
+    page += 1;
+
+    if (!hasMore) {
+      statusEl.textContent = 'Nincs több elem.';
+      observer.disconnect();
+    } else {
+      statusEl.textContent = '';
+    }
+  } catch (err) {
+    console.error(err);
+    statusEl.textContent = 'Hiba történt a betöltés során.';
+  } finally {
+    isLoading = false;
+  }
+}
+const observer = new IntersectionObserver(
+  (entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      loadMore();
+    }
+  },
+  {
+    root: null,
+    rootMargin: '200px', // 200px-szel az alja előtt már előtölt
+    threshold: 0
+  }
+);
+
+observer.observe(sentinelEl);
+loadMore(); // Első oldal azonnali betöltése
+
 window.openModal = openModal;
-export { loadKereso, openModal };
+}
+export { loadKereso };
 
