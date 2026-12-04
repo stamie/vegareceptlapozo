@@ -192,7 +192,7 @@ async function loadKereso() {
     // Itt hívhatod meg a szűrő függvényedet!
     kategoriak_ = selected;
     receptekLista.innerHTML = "";
-    end = 0;
+    
     maxItems = 0;
     hasMore = true;
     page = 1;
@@ -205,7 +205,6 @@ async function loadKereso() {
     // Itt hívhatod meg a szűrő függvényedet!
     alapanyagok_ = selected;
     receptekLista.innerHTML = "";
-    end = 0;
     maxItems = 0;
     hasMore = true;
     page = 1;
