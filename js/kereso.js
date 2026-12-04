@@ -193,10 +193,8 @@ async function loadKereso() {
     kategoriak_ = selected;
     receptekLista.innerHTML = "";
     
-    maxItems = 0;
-    hasMore = true;
     page = 1;
-    filterRecipes();
+    fetchPage(page, pageSize);
     console.log(kategoriak_);
   });
 
@@ -205,10 +203,8 @@ async function loadKereso() {
     // Itt hívhatod meg a szűrő függvényedet!
     alapanyagok_ = selected;
     receptekLista.innerHTML = "";
-    maxItems = 0;
-    hasMore = true;
     page = 1;
-    filterRecipes();
+    fetchPage(page, pageSize);
     console.log(alapanyagok_)
   });
 
@@ -229,14 +225,16 @@ async function fetchAll() {
     .then((response) => response.json())
     .then((data) => {
       receptek = data.data;
+
       maxItems = receptek.length; // Frissítjük a maxItems értékét a lekért receptek számával
-      hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
+      //hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     })
     .catch((error) => console.error("Hiba a receptek betöltésekor:", error));
 }
 
 async function fetchPage(page, pageSize) {
   await fetchAll(); // Betöltjük az összes receptet, ha még nem történt meg
+  filterRecipes(); // Alkalmazzuk a szűrést az összes receptre
   const start = (page - 1) * pageSize;
   const end = start + pageSize;
   // Ellenőrizzük, hogy van-e még betölthető adat
@@ -300,7 +298,7 @@ function filterRecipes() {
     matchesAlapanyagok = 0;
     const ret = matchesNev && matchesKategoria && matchesAlapanyag;
     maxItems = filteredRecipes.length; // Frissítjük a maxItems értékét a szűrt receptek számával
-    hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
+    //hasMore = end < maxItems; // Visszaadjuk a recepteket és a hasMore értékét
     return ret;
   });
 
