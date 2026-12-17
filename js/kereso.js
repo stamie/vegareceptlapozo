@@ -396,7 +396,7 @@ async function loadKereso() {
           window.location.href = "/szerkesztes.html?id=" + recipe._id;
         });
       }
-      
+
 
       receptekLista.appendChild(card);
     });
@@ -426,7 +426,53 @@ async function loadKereso() {
     }
   }
   function getRecipeIllustration(content) {
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-gold"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M11 6h2v6h-2zm0 8h2v2h-2z"/></svg>`;
+    const festiveDecor = `
+                <defs>
+                    <radialGradient id="glow-${recipe.id}" cx="50%" cy="48%" r="50%">
+                        <stop offset="0%" stop-color="#f5ebd1" stop-opacity="0.45"/>
+                        <stop offset="65%" stop-color="#c9a24b" stop-opacity="0.12"/>
+                        <stop offset="100%" stop-color="#14291d" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="160" cy="95" r="78" fill="url(#glow-${recipe.id})"/>
+                <!-- Pine boughs left & right -->
+                <path d="M22 148 Q45 128 72 136 M28 140 L48 122 M40 144 L62 128 M52 140 L74 134" stroke="#2d5a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <path d="M298 148 Q275 128 248 136 M292 140 L272 122 M280 144 L258 128 M268 140 L246 134" stroke="#2d5a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <!-- Holly berries -->
+                <circle cx="48" cy="140" r="5" fill="#9b2c2c"/>
+                <circle cx="58" cy="145" r="4.5" fill="#b83232"/>
+                <circle cx="53" cy="133" r="4" fill="#c53030"/>
+                <circle cx="272" cy="140" r="5" fill="#9b2c2c"/>
+                <circle cx="262" cy="145" r="4.5" fill="#b83232"/>
+                <circle cx="267" cy="133" r="4" fill="#c53030"/>
+                <!-- Gold stars & sparkles -->
+                <path d="M68 38 L71 45 L78 46 L72 51 L74 58 L68 54 L62 58 L64 51 L58 46 L65 45 Z" fill="#e2c170"/>
+                <path d="M254 44 L256 49 L261 50 L257 53 L258 58 L254 55 L250 58 L251 53 L247 50 L252 49 Z" fill="#e2c170"/>
+                <circle cx="105" cy="28" r="2.2" fill="#f5ebd1" opacity="0.85"/>
+                <circle cx="218" cy="30" r="2.5" fill="#f5ebd1" opacity="0.85"/>
+                <circle cx="278" cy="86" r="2" fill="#e2c170" opacity="0.9"/>
+                <circle cx="42" cy="82" r="2" fill="#e2c170" opacity="0.9"/>
+                <!-- Festive table ribbon -->
+                <path d="M35 156 Q160 172 285 156" stroke="#c9a24b" stroke-width="2" stroke-dasharray="6 5" fill="none" opacity="0.7"/>
+            `;
+    return `<svg viewBox="0 0 320 180" class="w-full h-full" aria-label="Mézeskalács fűszeres bejgli rajz">
+                        ${festiveDecor}
+                        <!-- Serving board -->
+                        <ellipse cx="160" cy="130" rx="92" ry="22" fill="#faf6ef" stroke="#c9a24b" stroke-width="3"/>
+                        <!-- Bejgli roll -->
+                        <rect x="108" y="82" width="112" height="50" rx="22" fill="#c9883a" stroke="#7d4a15" stroke-width="2"/>
+                        <!-- Sliced end showing swirl -->
+                        <ellipse cx="118" cy="107" rx="18" ry="24" fill="#f3dfb8" stroke="#7d4a15" stroke-width="2"/>
+                        <path d="M118 93 C128 93, 128 121, 118 121 C110 121, 110 99, 118 99 C122 99, 122 113, 118 113" stroke="#4a2b13" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                        <!-- Sugar dusting & star anise -->
+                        <circle cx="162" cy="92" r="2" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="176" cy="96" r="1.8" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="188" cy="90" r="2" fill="#ffffff" opacity="0.85"/>
+                        <circle cx="148" cy="94" r="1.8" fill="#ffffff" opacity="0.85"/>
+                        <!-- Cinnamon sticks -->
+                        <rect x="184" y="130" width="38" height="6" rx="3" fill="#6b3416" transform="rotate(8 184 130)"/>
+                    </svg>
+                `;
 
   }
   const observer = new IntersectionObserver(
@@ -444,7 +490,7 @@ async function loadKereso() {
 
   observer.observe(sentinelEl);
   loadMore(); // Első oldal azonnali betöltése
-  
+
 
   window.openModal = openModal;
 }
