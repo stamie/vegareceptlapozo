@@ -130,6 +130,34 @@
             background: #2d6a4f;
             border-radius: 4px;
         }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        input[type="text"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background-color: #fff;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.15);
+            /* Lágyabb, természetes fókusz árnyék */
+        }
     </style>
 </head>
 
@@ -367,7 +395,7 @@
     <!-- Recipe Detail Modal -->
     <div id="receptModal"
         class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-        <div 
+        <div
             class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-cream rounded-2xl shadow-2xl border-2 border-gold/50">
             <!-- Modal Header Image Area -->
             <div id="modal-banner"
@@ -389,7 +417,7 @@
                 <p id="modalSource" class="recipe-source"></p>
                 <p id="modalDescription" class="text-gray-600 mb-6 leading-relaxed"></p>
 
-                
+
                 <div class="mt-8 flex justify-end">
                     <button id="modalClose"
                         class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream font-semibold transition-colors shadow">
@@ -434,8 +462,8 @@
             // 2. Render Recipes
             const recipeGrid = document.getElementById('recipe-grid');
 
-           
-            
+
+
             // 5. Newsletter Submission
             function handleNewsletter(e) {
                 e.preventDefault();
