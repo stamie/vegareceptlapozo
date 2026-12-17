@@ -351,7 +351,7 @@ async function loadKereso() {
                 <article class="group bg-white rounded-2xl overflow-hidden border ${isFestive ? 'border-gold/60 ring-1 ring-gold/20' : 'border-gold/25'} shadow-md hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1">
                     <div class="relative h-48 bg-gradient-to-br from-[#14291d] to-[#2d5a3f] flex items-center justify-center overflow-hidden">
                         <div class="w-full h-full transform transition-transform duration-300 group-hover:scale-105">
-                            ${getRecipeIllustration(recipe)}
+                            ${getRecipeIllustration('ünnepi')}
                         </div>
                         <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow ${isFestive
             ? 'bg-berry text-cream border border-gold/60'
@@ -425,6 +425,10 @@ async function loadKereso() {
       isLoading = false;
     }
   }
+  function getRecipeIllustration(content) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-full h-full text-gold"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/><path d="M11 6h2v6h-2zm0 8h2v2h-2z"/></svg>`;
+
+  }
   const observer = new IntersectionObserver(
     (entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -440,6 +444,7 @@ async function loadKereso() {
 
   observer.observe(sentinelEl);
   loadMore(); // Első oldal azonnali betöltése
+  
 
   window.openModal = openModal;
 }
