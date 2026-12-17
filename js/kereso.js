@@ -348,7 +348,7 @@ async function loadKereso() {
 
         card.innerHTML = `
                 <article class="group bg-white rounded-2xl overflow-hidden border ${isFestive ? 'border-gold/60 ring-1 ring-gold/20' : 'border-gold/25'} shadow-md hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1">
-                    <div class="relative h-48 bg-gradient-to-br ${recipe.bgGradient} flex items-center justify-center overflow-hidden">
+                    <div class="relative h-48 bg-gradient-to-br from-[#14291d] to-[#2d5a3f] flex items-center justify-center overflow-hidden">
                         <div class="w-full h-full transform transition-transform duration-300 group-hover:scale-105">
                             ${getRecipeIllustration(recipe)}
                         </div>
