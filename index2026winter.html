@@ -434,74 +434,7 @@
             // 2. Render Recipes
             const recipeGrid = document.getElementById('recipe-grid');
 
-            function renderRecipes(category = 'Összes') {
-                const filtered = category === 'Összes'
-                    ? recipes
-                    : recipes.filter(r => r.category === category);
-
-                recipeGrid.innerHTML = filtered.map(recipe => `
-                <article class="group bg-white rounded-2xl overflow-hidden border border-gold/30 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1">
-                    <!-- Card Header Visual -->
-                    <div class="relative h-44 bg-gradient-to-br ${recipe.bgGradient} flex items-center justify-center overflow-hidden">
-                        <span class="text-6xl transform transition-transform duration-300 group-hover:scale-110 drop-shadow-md">
-                            ${recipe.emoji}
-                        </span>
-                        <!-- Diet Badge -->
-                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow ${recipe.diet === 'Vegán'
-                        ? 'bg-gold-bright text-forest'
-                        : 'bg-cream text-berry'
-                    }">
-                            ${recipe.diet}
-                        </span>
-                        <!-- Category Pill -->
-                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/40 backdrop-blur-sm text-cream text-xs font-medium">
-                            ${recipe.category}
-                        </span>
-                    </div>
-
-                    <!-- Card Content -->
-                    <div class="p-6 flex flex-col flex-1">
-                        <div class="flex items-center gap-3 text-xs font-medium text-gray-500 mb-2">
-                            <span class="flex items-center gap-1">⏱️ ${recipe.time}</span>
-                            <span>•</span>
-                            <span class="px-2 py-0.5 rounded-full bg-gold-soft/70 text-forest font-semibold">
-                                ${recipe.difficulty}
-                            </span>
-                        </div>
-
-                        <h3 class="font-serif text-xl font-bold text-forest mb-2 group-hover:text-berry transition-colors">
-                            ${recipe.title}
-                        </h3>
-
-                        <p class="text-sm text-gray-600 leading-relaxed mb-6 flex-1">
-                            ${recipe.description}
-                        </p>
-
-                        <button onclick="openModal(${recipe.id})"
-                            class="w-full py-2.5 px-4 rounded-xl bg-forest hover:bg-berry text-cream font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2">
-                            <span>Recept megtekintése</span>
-                            <span class="transition-transform group-hover:translate-x-1">→</span>
-                        </button>
-                    </div>
-                </article>
-            `).join('');
-            }
-
-            // 3. Filter Button Handler
-            function filterRecipes(category) {
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    if (btn.dataset.category === category) {
-                        btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-forest text-cream shadow-md border border-forest';
-                    } else {
-                        btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-forest border border-gold/40 hover:bg-gold-soft/60';
-                    }
-                });
-                renderRecipes(category);
-            }
-
-            
-            
-
+           
             
             // 5. Newsletter Submission
             function handleNewsletter(e) {
@@ -547,7 +480,6 @@
 
             // Initialize on page load
             window.onload = () => {
-                renderRecipes('Összes');
                 initSnowfall();
             };
         });
