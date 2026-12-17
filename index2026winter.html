@@ -390,8 +390,8 @@
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-8">
-                <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-3"></h3>
-                <p id="modal-desc" class="text-gray-600 mb-6 leading-relaxed"></p>
+                <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-3"></h3>
+                <p id="modalDesc" class="text-gray-600 mb-6 leading-relaxed"></p>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Ingredients -->
@@ -407,12 +407,12 @@
                         <h4 class="font-serif text-lg font-bold text-forest mb-3 flex items-center gap-2">
                             <span>👩‍🍳</span> Elkészítés
                         </h4>
-                        <ol id="modal-steps" class="space-y-3 text-sm text-gray-700 list-decimal list-inside"></ol>
+                        
                     </div>
                 </div>
 
                 <div class="mt-8 flex justify-end">
-                    <button onclick="closeModal()"
+                    <button id="modalClose"
                         class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream font-semibold transition-colors shadow">
                         Bezárás
                     </button>
