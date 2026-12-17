@@ -345,6 +345,7 @@ async function loadKereso() {
       `;
       else {
         const isFestive = recipe.kategoriak.some((k) => k.nev === 'ünnepi');
+        console.log(`Rendering recipe: ${recipe.nev}, isFestive: ${isFestive}`);
 
         card.innerHTML = `
                 <article class="group bg-white rounded-2xl overflow-hidden border ${isFestive ? 'border-gold/60 ring-1 ring-gold/20' : 'border-gold/25'} shadow-md hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1">
