@@ -396,7 +396,7 @@ async function loadKereso() {
           window.location.href = "/szerkesztes.html?id=" + recipe._id;
         });
       }
-      el
+      
 
       receptekLista.appendChild(card);
     });
