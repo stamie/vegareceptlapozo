@@ -506,7 +506,11 @@
                 document.getElementById('snow-text').textContent = snowEnabled ? 'Hóesés: BE' : 'Hóesés: KI';
                 document.getElementById('snow-icon').textContent = snowEnabled ? '❄️' : '⏸️';
             }
-            initSnowfall();
+            if (snowEnabled) {
+                initSnowfall();
+            } else {
+                toogleSnow();
+            }
            
         });
     </script>
