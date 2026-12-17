@@ -131,13 +131,7 @@
                     <div class="w-12 h-12 rounded-full shimmer-border p-[2px] shadow-md flex-shrink-0 transition-transform duration-300 group-hover:rotate-6">
                         <div class="w-full h-full rounded-full bg-cream flex items-center justify-center">
                             <!-- Festive SVG Tree/Book Emblem -->
-                            <svg class="w-7 h-7 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2L8 8h8l-4-6z" fill="#1b4332"/>
-                                <path d="M12 6l-5 7h10l-5-7z" fill="#2d6a4f"/>
-                                <path d="M12 11l-6 7h12l-6-7z" fill="#1b4332"/>
-                                <circle cx="12" cy="2" r="1.5" fill="#e9c46a" stroke="none"/>
-                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#9b2226" stroke-width="2"/>
-                            </svg>
+                            <img src="./img/logo2026winter.jpeg" alt="Vega Recept Lapozó Logo" class="w-8 h-8"/>
                         </div>
                     </div>
                     <div class="leading-tight">
@@ -190,36 +184,36 @@
 
     <!-- Hero Section -->
     <section id="kezdolap" class="relative overflow-hidden bg-gradient-to-b from-forest via-forest-dark to-[#0d2219] text-cream py-20 sm:py-28 lg:py-32">
-        <!-- Decorative Background Glows -->
-        <div class="absolute top-0 left-1/4 w-96 h-96 bg-berry/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-berry/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
 
-        <!-- Subtle Pine Branch Corners (SVG) -->
-        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/50 text-gold-bright text-xs sm:text-sm font-medium mb-6 shadow-inner">
-                <span>✨</span>
-                <span>frontend-receptek.onrender.com • Ünnepi Különkiadás</span>
-                <span>✨</span>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center z-10 flex flex-col items-center">
+            <!-- Prominent Uploaded Circular Emblem -->
+            <div class="mb-7 relative group">
+                <div class="w-48 h-48 sm:w-60 sm:h-60 rounded-full shimmer-ring p-1.5 shadow-2xl shadow-black/50 transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div class="w-full h-full rounded-full overflow-hidden bg-[#faf6ef] flex items-center justify-center">
+                        <img src="./img/logo2026winter.jpeg"
+                             alt="Vega Recept Lapozó – vegán is | Áldott Karácsonyt Mindenkinek!"
+                             onerror="this.src='./img/logo2026winter.jpeg';"
+                             class="w-full h-full object-contain rounded-full">
+                    </div>
+                </div>
             </div>
 
-            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-cream mb-6 drop-shadow-md">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/50 text-gold-bright text-xs sm:text-sm font-medium mb-4">
+                <span>🎄</span>
+                <span>frontend-receptek.onrender.com • Ünnepi Kiadás</span>
+                <span>🎄</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-cream mb-4 drop-shadow">
                 Áldott Karácsonyt Mindenkinek!
             </h1>
 
-            <p class="text-lg sm:text-xl text-cream/85 max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p class="text-base sm:text-lg text-cream/85 max-w-2xl mx-auto leading-relaxed">
                 Ünnepi vega és vegán receptek a karácsonyi asztalra – hagyományos ízek növényi köntösben, hogy mindenki együtt ünnepelhessen.
             </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#receptek" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-berry hover:bg-berry-light text-cream font-semibold text-base shadow-lg shadow-berry/30 border border-gold/30 transition-all transform hover:-translate-y-0.5">
-                    Ünnepi receptek böngészése
-                </a>
-                <a href="#kapcsolat" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-cream/10 hover:bg-cream/20 text-gold-bright font-semibold text-base border border-gold/40 transition-all">
-                    Hírlevél feliratkozás
-                </a>
-            </div>
         </div>
-
         <!-- Decorative Scalloped Bottom Divider -->
         <div class="absolute bottom-0 left-0 right-0 h-8 bg-cream rounded-t-[50%] scale-x-110"></div>
     </section>
@@ -237,21 +231,48 @@
 
         <!-- Category Filter Bar -->
         <div id="filter-bar" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
-            <button data-category="Összes" onclick="filterRecipes('Összes')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-forest text-cream shadow-md border border-forest">
-                Összes
-            </button>
-            <button data-category="Előételek" onclick="filterRecipes('Előételek')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-forest border border-gold/40 hover:bg-gold-soft/60">
-                Előételek
-            </button>
-            <button data-category="Főételek" onclick="filterRecipes('Főételek')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-forest border border-gold/40 hover:bg-gold-soft/60">
-                Főételek
-            </button>
-            <button data-category="Sütemények" onclick="filterRecipes('Sütemények')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-forest border border-gold/40 hover:bg-gold-soft/60">
-                Sütemények
-            </button>
-            <button data-category="Italok" onclick="filterRecipes('Italok')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-forest border border-gold/40 hover:bg-gold-soft/60">
-                Italok
-            </button>
+            <div class="search-card">
+      <div class="search-row c1">
+        <!-- Recept név keresés -->
+        <div class="form-group">
+          <label for="kereso_nev">Keresés név alapján</label>
+          <input type="text" id="kereso_nev" placeholder="Pl.: Gyümölcsös piskóta..." />
+        </div>
+      </div>
+      <div class="search-row c2">
+        <div class="form-group">
+          <label>Kategória</label>
+          <div class="custom-multiselect" id="ms_kategoria" data-placeholder="Összes kategória">
+            <div class="multiselect-trigger" tabindex="0">
+              <div class="selected-tags">
+                <span class="placeholder">Összes kategória</span>
+              </div>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="multiselect-dropdown">
+              <input type="text" class="multiselect-search" placeholder="Keresés..." />
+              <ul class="multiselect-options"></ul>
+            </div>
+          </div>
+        </div>
+        <!-- Alapanyag szűrő -->
+        <div class="form-group">
+          <label>Alapanyag</label>
+          <div class="custom-multiselect" id="ms_alapanyag" data-placeholder="Összes alapanyag">
+            <div class="multiselect-trigger" tabindex="0">
+              <div class="selected-tags">
+                <span class="placeholder">Összes alapanyag</span>
+              </div>
+              <span class="arrow">▼</span>
+            </div>
+            <div class="multiselect-dropdown">
+              <input type="text" class="multiselect-search" placeholder="Keresés..." />
+              <ul class="multiselect-options"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
         </div>
 
         <!-- Responsive Recipe Grid -->
