@@ -520,42 +520,10 @@
                 renderRecipes(category);
             }
 
-            // 4. Modal Controls
-            const modal = document.getElementById('recipe-modal');
+            
+            
 
-            function openModal(id) {
-                const recipe = recipes.find(r => r.id === id);
-                if (!recipe) return;
-
-                document.getElementById('modal-emoji').textContent = recipe.emoji;
-                document.getElementById('modal-banner').className = `relative h-48 sm:h-56 bg-gradient-to-br ${recipe.bgGradient} flex items-center justify-center text-7xl rounded-t-2xl overflow-hidden`;
-                document.getElementById('modal-diet').textContent = recipe.diet;
-                document.getElementById('modal-difficulty').textContent = recipe.difficulty;
-                document.getElementById('modal-time').textContent = `⏱️ ${recipe.time}`;
-                document.getElementById('modal-title').textContent = recipe.title;
-                document.getElementById('modal-desc').textContent = recipe.description;
-
-                document.getElementById('modal-ingredients').innerHTML = recipe.ingredients
-                    .map(item => `<li>${item}</li>`).join('');
-                document.getElementById('modal-steps').innerHTML = recipe.steps
-                    .map(step => `<li>${step}</li>`).join('');
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeModal() {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                document.body.style.overflow = '';
-            }
-
-            // Close modal when clicking outside
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-
+            
             // 5. Newsletter Submission
             function handleNewsletter(e) {
                 e.preventDefault();
