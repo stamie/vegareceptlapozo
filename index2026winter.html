@@ -374,43 +374,22 @@
                 class="relative h-48 sm:h-56 bg-forest flex items-center justify-center text-7xl rounded-t-2xl overflow-hidden">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
                 <span id="modal-emoji" class="relative z-10 drop-shadow-lg">🍰</span>
-                <button id="modalClose" aria-label="Bezárás"
+                <button id="modalClose2" aria-label="Bezárás"
                     class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-forest flex items-center justify-center shadow-lg transition-transform hover:scale-105">
                     ✕
                 </button>
                 <div class="absolute bottom-4 left-6 right-6 z-10 flex flex-wrap items-center gap-2">
-                    <span id="modal-diet"
-                        class="px-3 py-1 rounded-full text-xs font-bold bg-gold-bright text-forest shadow"></span>
-                    <span id="modal-difficulty"
-                        class="px-3 py-1 rounded-full text-xs font-semibold bg-forest/90 text-cream border border-gold/40"></span>
-                    <span id="modal-time"
-                        class="px-3 py-1 rounded-full text-xs font-semibold bg-berry text-cream"></span>
+                    <div class="tags" id="modalTags"></div>
                 </div>
             </div>
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-8">
                 <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-3"></h3>
-                <p id="modalDesc" class="text-gray-600 mb-6 leading-relaxed"></p>
+                <p id="modalSource" class="recipe-source"></p>
+                <p id="modalDescription" class="text-gray-600 mb-6 leading-relaxed"></p>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Ingredients -->
-                    <div class="bg-white p-5 rounded-xl border border-gold/30 shadow-sm">
-                        <h4 class="font-serif text-lg font-bold text-berry mb-3 flex items-center gap-2">
-                            <span>🛒</span> Hozzávalók
-                        </h4>
-                        <ul id="modal-ingredients" class="space-y-2 text-sm text-gray-700 list-disc list-inside"></ul>
-                    </div>
-
-                    <!-- Steps -->
-                    <div class="bg-white p-5 rounded-xl border border-gold/30 shadow-sm">
-                        <h4 class="font-serif text-lg font-bold text-forest mb-3 flex items-center gap-2">
-                            <span>👩‍🍳</span> Elkészítés
-                        </h4>
-                        
-                    </div>
-                </div>
-
+                
                 <div class="mt-8 flex justify-end">
                     <button id="modalClose"
                         class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream font-semibold transition-colors shadow">
