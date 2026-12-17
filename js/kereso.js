@@ -155,7 +155,7 @@ class CustomMultiSelect {
 
 async function loadKereso() {
   console.log("loadKereso() called");
-  modalClose.addEventListener("click", () => modal.classList.remove("active"));
+  modalClose.addEventListener("click", () => {modal.classList.remove("active"); modal.classList.add("hidden"); });
 
   // Eseményfigyelők a szűréshez
   keresoNev.addEventListener("input", filterRecipes);
@@ -258,6 +258,7 @@ function openModal(recipeId) {
       : "";
     modalDescription.textContent = recipe.recept || "Nincs megjegyzés.";
     modal.classList.add("active");
+    modal.classList.remove("hidden");
   }
 };
 
