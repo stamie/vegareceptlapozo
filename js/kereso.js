@@ -315,10 +315,15 @@ async function loadKereso() {
         : "";
       modalDescription.textContent = recipe.recept || "Nincs megjegyzés.";
       if (modalIllustration) {
-        modalIllustration.className.remove( "bg-gradient-to-br from-[#14291d] to-[#2d5a3f]" );
-        modalIllustration.className.remove( "bg-forest" );
+        const gradientClasses = [
+          "bg-gradient-to-br",
+          "from-[#14291d]",
+          "to-[#2d5a3f]",
+        ];
+        modalIllustration.className.remove(gradientClasses);
+        modalIllustration.className.remove("bg-forest");
         modalIllustration.innerHTML = getRecipeIllustration(recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi');
-        modalIllustration.className.add( recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? "bg-gradient-to-br from-[#14291d] to-[#2d5a3f]" : "bg-forest");
+        modalIllustration.className.add(recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? "bg-gradient-to-br from-[#14291d] to-[#2d5a3f]" : "bg-forest");
       }
       modal.classList.add("active");
       modal.classList.remove("hidden");
