@@ -373,7 +373,7 @@
             </h2>
             <div class="w-24 h-1 bg-gradient-to-r from-berry via-gold-bright to-forest mx-auto rounded-full"></div>
         </div>
-        
+
         <div class="search-card">
             <div class="search-row c1">
                 <!-- Recept név keresés -->
@@ -483,21 +483,20 @@
             <!-- Modal Header Image Area -->
             <div id="modal-banner"
                 class="relative h-48 sm:h-56 bg-forest flex items-center justify-center text-7xl rounded-t-2xl overflow-hidden">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-                <span id="modal-emoji" class="relative z-10 drop-shadow-lg">🍰</span>
-                <button id="modalClose2" aria-label="Bezárás"
+                 <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+                <button onclick="getElementById('modalClose').click()" aria-label="Bezárás"
                     class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-forest flex items-center justify-center shadow-lg transition-transform hover:scale-105">
                     ✕
                 </button>
                 <div class="absolute bottom-4 left-6 right-6 z-10 flex flex-wrap items-center gap-2">
-                    <div class="tags" id="modalTags"></div>
+                    <span class="top-6 bottom-6 left-3 px-2.5 py-1 w-full items-left flex gap-2 justify-start flex-wrap" id="modalTags"></span>
                 </div>
             </div>
 
             <!-- Modal Body -->
             <div class="p-6 sm:p-8">
                 <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-3"></h3>
-                <p id="modalSource" class="recipe-source"></p>
+                <h4 id="modalSource" class="recipe-source"></h4>
                 <p id="modalDescription" class="text-gray-600 mb-6 leading-relaxed"></p>
 
 
