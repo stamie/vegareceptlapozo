@@ -158,7 +158,11 @@ async function loadKereso() {
   modalClose.addEventListener("click", () => { modal.classList.remove("active"); modal.classList.add("hidden"); });
 
   // Eseményfigyelők a szűréshez
-  keresoNev.addEventListener("input", filterRecipes);
+  keresoNev.addEventListener("input", function() {
+    page = 1; // Reset page number when search input changes
+    receptekLista.innerHTML = ""; // Clear the current list
+    filterRecipes();
+  });
   // szuroKategoria.addEventListener("change", filterRecipes);
   // szuroAlapanyag.addEventListener("change", filterRecipes);
 
