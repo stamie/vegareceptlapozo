@@ -363,9 +363,9 @@ async function loadKereso() {
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-bold shadow bg-gold-bright text-forest">
                             
                         </span>
-                        <span class="absolute bottom-3 right-3 px-2.5 py-1">
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 w-full items-right flex gap-2 justify-end flex-wrap">
                         
-                            ${recipe.kategoriak.map((k) => `<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-sm text-cream text-xs font-medium">#${k.nev}</span>`).join("")}
+                            ${recipe.kategoriak.map((k) => `<span class="relative bottom-3 px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-sm text-cream text-xs font-medium">#${k.nev}</span>`).join("")}
                         </span>
                     </div>
 
