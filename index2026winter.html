@@ -10,6 +10,12 @@
     <!-- Google Fonts: Inter & Playfair Display for festive headings -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Alapértelmezett favicon a böngésző fülekhez -->
+    <link rel="icon" href="/img/favicon.ico" sizes="any" />
+    <!-- Modern PNG favicon (32x32 px) -->
+    <link rel="icon" href="/img/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <!-- Apple Touch Icon iOS eszközökhöz (Főképernyőre mentéskor) -->
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
         rel="stylesheet">
@@ -158,6 +164,40 @@
             box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.15);
             /* Lágyabb, természetes fókusz árnyék */
         }
+
+        /* Szűrő és Kereső Kártya */
+        .search-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 32px;
+            border: 1px solid var(--border-color);
+        }
+
+        .search-row {
+            display: grid;
+            grid-auto-flow: column;
+            gap: 16px;
+        }
+
+        .searc-row.c1 {
+            grid-template-columns: 1fr;
+        }
+
+        .searc-row.c2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media (max-width: 768px) {
+            .search-row {
+                grid-template-columns: 1fr !important;
+            }
+
+            .search-row.c2 {
+                grid-auto-flow: row;
+            }
+        }
     </style>
 </head>
 
@@ -260,7 +300,7 @@
             <div
                 class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/50 text-gold-bright text-xs sm:text-sm font-medium mb-4">
                 <span>🎄</span>
-                <span>frontend-receptek.onrender.com • Ünnepi Kiadás</span>
+                <span>vegareceptlapozo.onrender.com • Ünnepi Kiadás</span>
                 <span>🎄</span>
             </div>
 
@@ -509,7 +549,7 @@
 
             initSnowfall();
 
-            document.getElementById('snow-toggle-btn').addEventListener('click', function() {
+            document.getElementById('snow-toggle-btn').addEventListener('click', function () {
                 toggleSnow();
                 if (snowEnabled) {
                     this.textContent = 'Hóesés: BE';
@@ -519,9 +559,9 @@
                     document.getElementById('snow-icon').textContent = '⏸️';
                 }
             });
-            
-            
-           
+
+
+
         });
     </script>
 </body>

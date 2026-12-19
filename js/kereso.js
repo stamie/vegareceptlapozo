@@ -375,7 +375,7 @@ async function loadKereso() {
                         <h3 class="font-serif text-xl font-bold text-forest mb-2 group-hover:text-berry transition-colors">
                             ${recipe.nev}
                         </h3>
-                        <span class="top-6 bottom-3 left-3 px-2.5 py-1 w-full items-left flex gap-2 justify-start flex-wrap">
+                        <span class="top-6 bottom-6 left-3 px-2.5 py-1 w-full items-left flex gap-2 justify-start flex-wrap">
                         ${recipe.alapanyagok.map((k) => `<span class="bottom-3 px-2.5 py-1 rounded-lg bg-berry/45 backdrop-blur-sm text-cream text-xs font-medium">${k.nev}</span>`).join("")}
                         </span>
                         <button data-id="${recipe._id}"
