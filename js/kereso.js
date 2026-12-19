@@ -322,8 +322,14 @@ async function loadKereso() {
         ];
         modalIllustration.classList.remove(gradientClasses);
         modalIllustration.classList.remove(["bg-forest"]);
-        modalIllustration.innerHTML = getRecipeIllustration(recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi');
-        modalIllustration.classList.add(recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? gradientClasses : ["bg-forest"]);
+        const isFestive = recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi';
+        modalIllustration.innerHTML = getRecipeIllustration(isFestive);
+
+        if(isFestive === 'ünnepi') {
+          modalIllustration.classList.add("bg-forest");
+        } else {
+          modalIllustration.classList.add(...gradientClasses);
+        }
       }
       modal.classList.add("active");
       modal.classList.remove("hidden");
