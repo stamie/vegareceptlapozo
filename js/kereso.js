@@ -253,10 +253,20 @@ async function loadKereso() {
     const recipe = receptek.find((r) => r._id === recipeId);
     if (recipe) {
       modalTitle.textContent = recipe.nev;
-      modalTags.innerHTML = `
-        ${recipe.kategoriak.map((k) => `<span class="tag tag-category">${k.nev}</span>`).join("")}
-        ${recipe.alapanyagok.map((a) => `<span class="tag">${a.nev}</span>`).join("")}
-      `;
+      let categoryTags = recipe.kategoriak.map((k) => `<span class="bottom-3 px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-sm text-cream text-xs font-medium">${k.nev}</span>`).join("");
+      let ingredientTags = recipe.alapanyagok.map((a) => `<span class="bottom-3 px-2.5 py-1 rounded-lg bg-berry backdrop-blur-sm text-cream text-xs font-medium">${a.nev}</span>`).join("");
+      if (window.location.href.indexOf('/index2026winter.html') !== -1) {
+        modalTags.innerHTML = `<span class="top-6 bottom-6 left-3 px-2.5 py-1 w-full items-left flex gap-2 justify-start flex-wrap">
+          ${categoryTags}
+          ${ingredientTags}
+        </span>`;
+      } else {
+        modalTags.innerHTML = `
+          ${recipe.kategoriak.map((k) => `<span class="tag tag-category">${k.nev}</span>`).join("")}
+          ${recipe.alapanyagok.map((a) => `<span class="tag">${a.nev}</span>`).join("")}
+
+        `;
+      }
       modalSource.innerHTML = recipe.forrasa
         ? `Forrás: ${recipe.link ? `<a href="${recipe.link}" target="_blank">${recipe.forrasa}</a>` : recipe.forras}`
         : "";
