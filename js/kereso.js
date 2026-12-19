@@ -10,6 +10,7 @@ const modalDescription = document.getElementById("modalDescription");
 const modalClose = document.getElementById("modalClose");
 const sentinelEl = document.getElementById('sentinel');
 const statusEl = document.getElementById('status');
+const modalIllustration = document.getElementById("modal-illustration");
 
 let page = 1;
 const pageSize = 10;
@@ -158,7 +159,7 @@ async function loadKereso() {
   modalClose.addEventListener("click", () => { modal.classList.remove("active"); modal.classList.add("hidden"); });
 
   // Eseményfigyelők a szűréshez
-  keresoNev.addEventListener("input", function() {
+  keresoNev.addEventListener("input", function () {
     page = 1; // Reset page number when search input changes
     receptekLista.innerHTML = ""; // Clear the current list
     filterRecipes();
@@ -249,6 +250,48 @@ async function loadKereso() {
       return { items, hasMore: end < maxItems };
     }
   }
+  function modalBannerIllustration(isFestive) {
+    let fromToClass = isFestive ? 'from-[#14291d] to-[#2d5a3f]' : 'from-[#edf2eb] to-[#e0e8dd]';
+
+    return `
+                <article class="group bg-white rounded-2xl overflow-hidden border ${isFestive ? 'border-gold/60 ring-1 ring-gold/20' : 'border-gold/25'} shadow-md hover:shadow-xl transition-all duration-300 flex flex-col hover:-translate-y-1">
+                    <div class="relative h-48 bg-gradient-to-br ${fromToClass} flex items-center justify-center overflow-hidden">
+                        <div class="w-full h-full transform transition-transform duration-300 group-hover:scale-105">
+                            ${getRecipeIllustration(isFestive ? 'ünnepi' : 'hétköznapi')}
+                        </div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold shadow ${isFestive
+        ? 'bg-berry text-cream border border-gold/60'
+        : 'bg-white/95 text-forest border border-forest/20'
+      }">
+                            ${isFestive ? '🎄 Ünnepi' : '🌿 Hétköznapi'}
+                        </span>
+                        
+                        <span class="absolute bottom-3 right-3 px-2.5 py-1 w-full items-right flex gap-2 justify-end flex-wrap">
+                        
+                            ${recipe.kategoriak.map((k) => `<span class="relative bottom-3 px-2.5 py-1 rounded-lg bg-black/45 backdrop-blur-sm text-cream text-xs font-medium">#${k.nev}</span>`).join("")}
+                        </span>
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex items-center gap-3 text-xs font-medium text-gray-500 mb-2">
+                            
+                        </div>
+
+                        <h3 class="font-serif text-xl font-bold text-forest mb-2 group-hover:text-berry transition-colors">
+                            ${recipe.nev}
+                        </h3>
+                        <span class="top-6 bottom-6 left-3 px-2.5 py-1 w-full items-left flex gap-2 justify-start flex-wrap">
+                        ${recipe.alapanyagok.map((k) => `<span class="bottom-3 px-2.5 py-1 rounded-lg bg-berry/45 backdrop-blur-sm text-cream text-xs font-medium">${k.nev}</span>`).join("")}
+                        </span>
+                        <button data-id="${recipe._id}"
+                            class="w-full py-2.5 px-4 rounded-xl bg-forest hover:bg-berry text-cream font-semibold text-sm transition-colors shadow-sm flex items-center justify-center gap-2 btn-view">
+                            <span>Recept megtekintése</span>
+                            <span class="transition-transform group-hover:translate-x-1">→</span>
+                        </button>
+                    </div>
+                </article>
+            `;
+  }
   function openModal(recipeId) {
     const recipe = receptek.find((r) => r._id === recipeId);
     if (recipe) {
@@ -271,6 +314,9 @@ async function loadKereso() {
         ? `Forrás: ${recipe.link ? `<a href="${recipe.link}" target="_blank">${recipe.forrasa}</a>` : recipe.forras}`
         : "";
       modalDescription.textContent = recipe.recept || "Nincs megjegyzés.";
+      if (modalIllustration) {
+        modalIllustration.innerHTML = getRecipeIllustration(recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi');
+      }
       modal.classList.add("active");
       modal.classList.remove("hidden");
     }
