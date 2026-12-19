@@ -315,7 +315,7 @@ async function loadKereso() {
         : "";
       modalDescription.textContent = recipe.recept || "Nincs megjegyzés.";
       if (modalIllustration) {
-        modalIllustration.classList.remove(["bg-white"]);
+        modalIllustration.classList.remove(["bg-lightgreen"]);
         modalIllustration.classList.remove(["bg-forest"]);
         const isFestive = recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi';
         modalIllustration.innerHTML = getRecipeIllustration(isFestive);
@@ -323,7 +323,7 @@ async function loadKereso() {
         if(isFestive === 'ünnepi') {
           modalIllustration.classList.add("bg-forest");
         } else {
-          modalIllustration.classList.add("bg-white");
+          modalIllustration.classList.add("bg-lightgreen");
         }
       }
       modal.classList.add("active");
