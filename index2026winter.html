@@ -477,12 +477,10 @@
 
     <!-- Recipe Detail Modal -->
     <div id="receptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
-        <div
-            class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-cream rounded-2xl shadow-2xl border-2 border-gold/50">
-            <!-- Modal Header Image Area -->
-            <div id="modal-banner"
-                class="relative h-48 sm:h-56 bg-forest flex items-center justify-center text-7xl rounded-t-2xl overflow-hidden">
-                 <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
+        <div class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-cream rounded-2xl shadow-2xl border-2 border-gold/50">
+            <div id="modal-banner" class="relative h-56 sm:h-64 bg-forest flex items-center justify-center rounded-t-2xl overflow-hidden">
+                <div id="modal-illustration" class="w-full h-full flex items-center justify-center"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none"></div>
                 <button onclick="getElementById('modalClose').click()" aria-label="Bezárás"
                     class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-forest flex items-center justify-center shadow-lg transition-transform hover:scale-105">
                     ✕
