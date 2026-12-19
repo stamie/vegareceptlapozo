@@ -344,7 +344,7 @@ async function loadKereso() {
         </div>
       `;
       else {
-        const isFestive = recipe.kategoriak.some((k) => k.nev === 'ünnepi');
+        const isFestive = recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584');
         console.log(`Rendering recipe: ${recipe.nev}, isFestive: ${isFestive}`);
 
         card.innerHTML = `
