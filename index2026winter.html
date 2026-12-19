@@ -506,8 +506,21 @@
                 document.getElementById('snow-text').textContent = snowEnabled ? 'Hóesés: BE' : 'Hóesés: KI';
                 document.getElementById('snow-icon').textContent = snowEnabled ? '❄️' : '⏸️';
             }
+
             initSnowfall();
-            toggleSnow();
+
+            document.getElementById('snow-toggle-btn').addEventListener('click', function() {
+                toggleSnow();
+                if (snowEnabled) {
+                    this.textContent = 'Hóesés: BE';
+                    document.getElementById('snow-icon').textContent = '❄️';
+                } else {
+                    this.textContent = 'Hóesés: KI';
+                    document.getElementById('snow-icon').textContent = '⏸️';
+                }
+            });
+            
+            
            
         });
     </script>

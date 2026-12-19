@@ -434,7 +434,7 @@ async function loadKereso() {
                         <stop offset="100%" stop-color="#14291d" stop-opacity="0"/>
                     </radialGradient>
                 </defs>
-                <circle cx="160" cy="95" r="78" />
+                
                 <!-- Pine boughs left & right -->
                 <path d="M22 148 Q45 128 72 136 M28 140 L48 122 M40 144 L62 128 M52 140 L74 134" stroke="#2d5a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
                 <path d="M298 148 Q275 128 248 136 M292 140 L272 122 M280 144 L258 128 M268 140 L246 134" stroke="#2d5a3f" stroke-width="3" stroke-linecap="round" fill="none"/>
