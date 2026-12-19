@@ -426,6 +426,20 @@ async function loadKereso() {
     }
   }
   function getRecipeIllustration(content) {
+    const everyDayDecor = `<div class="w-full h-full transform transition-transform duration-300 group-hover:scale-105">
+                            
+                    <svg viewBox="0 0 320 180" class="w-full h-full" aria-label="Egyszerű sült sütőtök saláta rajz">
+                        <circle cx="160" cy="90" r="66" fill="#edf2eb"></circle>
+                        <path d="M100 94 C100 140, 220 140, 220 94 Z" fill="#ffffff" stroke="#1e3d2b" stroke-width="2.5"></path>
+                        <ellipse cx="160" cy="94" rx="60" ry="15" fill="#dfece0" stroke="#1e3d2b" stroke-width="2"></ellipse>
+                        <rect x="132" y="84" width="16" height="14" rx="3" fill="#e07a2f" transform="rotate(-10 132 84)"></rect>
+                        <rect x="158" y="80" width="16" height="14" rx="3" fill="#ea8c3f" transform="rotate(12 158 80)"></rect>
+                        <rect x="174" y="88" width="14" height="12" rx="3" fill="#e07a2f" transform="rotate(-6 174 88)"></rect>
+                        <circle cx="148" cy="98" r="3" fill="#1e3d2b"></circle>
+                        <circle cx="168" cy="98" r="3" fill="#1e3d2b"></circle>
+                    </svg>
+                
+                        </div>`;
     const festiveDecor = `
                 <defs>
                     <radialGradient cx="50%" cy="48%" r="50%">
@@ -455,7 +469,8 @@ async function loadKereso() {
                 <!-- Festive table ribbon -->
                 <path d="M35 156 Q160 172 285 156" stroke="#c9a24b" stroke-width="2" stroke-dasharray="6 5" fill="none" opacity="0.7"/>
             `;
-    return `<svg viewBox="0 0 320 180" class="w-full h-full" aria-label="Mézeskalács fűszeres bejgli rajz">
+    if (content === 'ünnepi') {
+      return `<svg viewBox="0 0 320 180" class="w-full h-full" aria-label="Mézeskalács fűszeres bejgli rajz">
                         ${festiveDecor}
                         <!-- Serving board -->
                         <ellipse cx="160" cy="130" rx="92" ry="22" fill="#faf6ef" stroke="#c9a24b" stroke-width="3"/>
@@ -473,6 +488,7 @@ async function loadKereso() {
                         <rect x="184" y="130" width="38" height="6" rx="3" fill="#6b3416" transform="rotate(8 184 130)"/>
                     </svg>
                 `;
+    } return everyDayDecor;
 
   }
   const observer = new IntersectionObserver(
