@@ -178,7 +178,7 @@ async function loadKereso() {
       });
       return true;
     })
-    .catch((error) => {console.error("Hiba a kategóriák betöltésekor:", error); return false; });
+    .catch((error) => { console.error("Hiba a kategóriák betöltésekor:", error); return false; });
 
   fetch("https://node-receptek.onrender.com/data/alapanyagok")
     .then((response) => response.json())
@@ -203,7 +203,7 @@ async function loadKereso() {
     fetchPage(page, pageSize);
     console.log(kategoriak_);
   });
-  
+
   const alapanyagSelect = new CustomMultiSelect('ms_alapanyag', alapanyagok, (selected) => {
     console.log('Kiválasztott alapanyagok:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
@@ -214,7 +214,7 @@ async function loadKereso() {
     console.log(alapanyagok_)
   });
 
-   
+
   async function fetchAll() {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
     let headers = {
@@ -576,13 +576,13 @@ async function loadKereso() {
   );
 
   observer.observe(sentinelEl);
+  loadMore(); // Első oldal azonnali betöltése
   if (isFetchKategoria && window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
     kategoriaSelect.selectedValues.add('kará_1797512140584');
     kategoriaSelect.updateTags();
+    page = 1;
+    loadMore(); // Betöltés a kategória kiválasztása után
   }
-
-  loadMore(); // Első oldal azonnali betöltése
-
 
 
   window.openModal = openModal;
