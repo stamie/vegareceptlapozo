@@ -53,8 +53,10 @@ async function pendingNode() {
           newBtn.textContent = 'Kilépés';
           mainNav.appendChild(newBtn);
         }
+      } else {
+        localStorage.removeItem('token');
+        window.location.href = "/";
       }
-
       return { ready: true };
     } else {
       return { ready: false };

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="hu" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vega Recept Lapozó – vegán is | Karácsonyi Ünnepi Kiadás</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for festive headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Alapértelmezett favicon a böngésző fülekhez -->
+    <link rel="icon" href="/img/favicon.ico" sizes="any" />
+    <!-- Modern PNG favicon (32x32 px) -->
+    <link rel="icon" href="/img/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <!-- Apple Touch Icon iOS eszközökhöz (Főképernyőre mentéskor) -->
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lightgreen: '#edf2eb',
+                        forest: {
+                            DEFAULT: '#1b4332',
+                            light: '#2d6a4f',
+                            dark: '#112a1f'
+                        },
+                        berry: {
+                            DEFAULT: '#9b2226',
+                            light: '#ae2012',
+                            dark: '#78191c'
+                        },
+                        gold: {
+                            DEFAULT: '#d4a373',
+                            bright: '#e9c46a',
+                            soft: '#faedcd'
+                        },
+                        cream: '#faf7f2'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle festive parchment texture and base styling */
+        body {
+            background-color: #faf7f2;
+            color: #1f2937;
+            overflow-x: hidden;
+        }
+
+        /* Snowfall Container */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+            transition: opacity 0.5s ease;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #ffffff;
+            user-select: none;
+            text-shadow: 0 0 6px rgba(255, 255, 255, 0.8), 0 0 10px rgba(233, 196, 106, 0.35);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(105vh) translateX(40px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Subtle golden shimmer for hero badge */
+        .shimmer-border {
+            background: linear-gradient(135deg, #d4a373 0%, #e9c46a 50%, #d4a373 100%);
+        }
+
+        /* Modal transitions */
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #faf7f2;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #2d6a4f;
+            border-radius: 4px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* === Karácsonyi Színváltozók (opcionális, ha még nincsenek az oldaladon) === */
+        :root {
+            --xmas-green: #1e4620;
+            /* Mély fenyőzöld */
+            --xmas-green-light: #2d6230;
+            /* Világosabb fenyőzöld */
+            --xmas-red: #9b2226;
+            /* Ünnepi bordó-piros */
+            --xmas-gold: #c9a227;
+            /* Arany akcentus */
+            --xmas-cream: #fbf8f1;
+            /* Meleg krém háttér */
+            --xmas-card: #fffdf9;
+            /* Kártya háttér */
+            --xmas-border: #dfd6c3;
+            /* Finom homokszín keret */
+            --xmas-text: #2a241e;
+            /* Sötétbarna szöveg */
+            --xmas-muted: #7a7065;
+            /* Halvány placeholder szöveg */
+        }
+
+        /* === Fő keresőkártya === */
+        .search-card {
+            background: var(--xmas-card);
+            border: 1.5px solid var(--xmas-border);
+            border-top: 4px solid var(--xmas-red);
+            /* Ünnepi felső csík */
+            border-radius: 18px;
+            padding: 24px 28px;
+            box-shadow: 0 12px 30px rgba(30, 70, 32, 0.08), 0 2px 6px rgba(155, 34, 38, 0.04);
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--xmas-text);
+            position: relative;
+        }
+
+        /* === Sorok elrendezése === */
+        .search-row {
+            display: grid;
+            gap: 18px;
+        }
+
+        .search-row.c1 {
+            grid-template-columns: 1fr;
+            margin-bottom: 18px;
+        }
+
+        .search-row.c2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        /* === Űrlap csoport & Címkék === */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            position: relative;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--xmas-green);
+            letter-spacing: 0.02em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* === Szöveges keresőmező === */
+        .form-group input[type="text"],
+        .multiselect-search {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            color: var(--xmas-text);
+            background: var(--xmas-cream);
+            border: 1.5px solid var(--xmas-border);
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .form-group input[type="text"]::placeholder,
+        .multiselect-search::placeholder {
+            color: var(--xmas-muted);
+        }
+
+        .form-group input[type="text"]:focus,
+        .multiselect-search:focus {
+            background: #ffffff;
+            border-color: var(--xmas-gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+        }
+
+        /* === Egyedi Multiselect === */
+        .custom-multiselect {
+            position: relative;
+            width: 100%;
+            user-select: none;
+        }
+
+        .multiselect-trigger {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: 46px;
+            padding: 8px 14px;
+            background: var(--xmas-cream);
+            border: 1.5px solid var(--xmas-border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .multiselect-trigger:hover {
+            border-color: var(--xmas-green-light);
+        }
+
+        .multiselect-trigger:focus,
+        .custom-multiselect.open .multiselect-trigger {
+            background: #ffffff;
+            border-color: var(--xmas-gold);
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.2);
+            outline: none;
+        }
+
+        /* Kiválasztott címkék (tagek) */
+        .selected-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            flex: 1;
+        }
+
+        .selected-tags .placeholder {
+            color: var(--xmas-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Ha a JS ad hozzá kiválasztott tag elemeket (pl. .tag vagy span) */
+        .selected-tags .tag,
+        .selected-tags span:not(.placeholder) {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--xmas-green);
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        /* Nyíl ikon */
+        .multiselect-trigger .arrow {
+            font-size: 0.72rem;
+            color: var(--xmas-red);
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .custom-multiselect.open .multiselect-trigger .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* === Legördülő menü === */
+        .multiselect-dropdown {
+            display: none;
+            /* A JS kapcsolja be .open osztállyal vagy inline style-lal */
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border: 1.5px solid var(--xmas-border);
+            border-radius: 14px;
+            padding: 10px;
+            box-shadow: 0 14px 32px rgba(30, 70, 32, 0.14);
+            z-index: 100;
+        }
+
+        .custom-multiselect.open .multiselect-dropdown,
+        .custom-multiselect.active .multiselect-dropdown {
+            display: block;
+        }
+
+        .multiselect-search {
+            padding: 9px 12px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            border-radius: 9px;
+        }
+
+        /* Opciók lista */
+        .multiselect-options {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            max-height: 220px;
+            overflow-y: auto;
+        }
+
+        .multiselect-options li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            font-size: 0.92rem;
+            color: var(--xmas-text);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+
+        .multiselect-options li:hover {
+            background: rgba(201, 162, 39, 0.12);
+            color: var(--xmas-green);
+        }
+
+        .multiselect-options li.selected {
+            background: rgba(30, 70, 32, 0.1);
+            color: var(--xmas-green);
+            font-weight: 600;
+        }
+
+        /* Görgetősáv szépítése */
+        .multiselect-options::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .multiselect-options::-webkit-scrollbar-thumb {
+            background: #d6ccb8;
+            border-radius: 99px;
+        }
+
+        /* === Mobil nézet (reszponzív) === */
+        @media (max-width: 720px) {
+            .search-card {
+                padding: 18px 16px;
+            }
+
+            .search-row.c2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #c9a227;
+            /* Arany szegély */
+            background-color: #1e4620;
+            /* Mély fenyőzöld */
+            color: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+
+            box-shadow: 0 6px 18px rgba(30, 70, 32, 0.35);
+
+            /* Alapból rejtett, finom előtűnéssel */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: all 0.28s ease;
+        }
+
+        #scrollToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: #2d6230;
+            /* Világosabb fenyőzöld */
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(30, 70, 32, 0.45);
+        }
+
+        #scrollToTopBtn:active {
+            transform: translateY(0);
+        }
+
+        /* Mobil nézeten kicsit kisebb és közelebb a sarokhoz */
+        @media (max-width: 720px) {
+            #scrollToTopBtn {
+                bottom: 16px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-cream antialiased selection:bg-berry selection:text-white">
+
+    <!-- Subtle CSS Snowfall Container -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-forest/95 backdrop-blur-md border-b-2 border-gold/40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand / Logo Placeholder -->
+                <a href="#kezdolap" class="flex items-center gap-3 group">
+                    <div
+                        class="w-12 h-12 rounded-full shimmer-border p-[2px] shadow-md flex-shrink-0 transition-transform duration-300 group-hover:rotate-6">
+                        <div class="w-full h-full rounded-full bg-cream flex items-center justify-center">
+                            <!-- Festive SVG Tree/Book Emblem -->
+                            <img src="./img/logo2026winter.jpeg" alt="Vega Recept Lapozó Logo" class="w-8 h-8" />
+                        </div>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block font-serif text-lg sm:text-xl font-bold text-cream tracking-wide">
+                            Vega Recept Lapozó
+                        </span>
+                        <span class="block text-xs font-medium text-gold-bright tracking-widest uppercase">
+                            vegán is • Karácsony
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-medium text-cream/90">
+                    <a href="#kezdolap" class="hover:text-gold-bright transition-colors">Kezdőlap</a>
+                    <a href="#receptek" class="hover:text-gold-bright transition-colors">Receptek</a>
+                    <a href="#kapcsolat" class="hover:text-gold-bright transition-colors">Kapcsolat</a>
+                </nav>
+
+                <!-- Right Controls: Snowfall Toggle & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="snow-toggle-btn" onclick="toggleSnow()"
+                        class="flex items-center gap-2 px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-light/80 hover:bg-forest-light text-cream border border-gold/50 transition-all shadow-sm active:scale-95"
+                        title="Hóesés ki/bekapcsolása">
+                        <span id="snow-icon">❄️</span>
+                        <span id="snow-text" class="hidden sm:inline">Hóesés: BE</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()"
+                        class="md:hidden p-2 rounded-lg text-cream hover:bg-forest-light focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-forest-dark border-t border-gold/20 px-4 py-4 space-y-2">
+            <a href="#kezdolap" onclick="toggleMobileMenu()"
+                class="block px-3 py-2 rounded-lg text-cream hover:bg-forest-light">Kezdőlap</a>
+            <a href="#receptek" onclick="toggleMobileMenu()"
+                class="block px-3 py-2 rounded-lg text-cream hover:bg-forest-light">Ünnepi Receptek</a>
+            <a href="#receptek" onclick="filterRecipes('Sütemények'); toggleMobileMenu();"
+                class="block px-3 py-2 rounded-lg text-cream hover:bg-forest-light">Bejglik &amp; Sütemények</a>
+            <a href="#receptek" onclick="filterRecipes('Főételek'); toggleMobileMenu();"
+                class="block px-3 py-2 rounded-lg text-cream hover:bg-forest-light">Vegán Főételek</a>
+            <a href="#kapcsolat" onclick="toggleMobileMenu()"
+                class="block px-3 py-2 rounded-lg text-cream hover:bg-forest-light">Kapcsolat</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="kezdolap"
+        class="relative overflow-hidden bg-gradient-to-b from-forest via-forest-dark to-[#0d2219] text-cream py-20 sm:py-28 lg:py-32">
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-berry/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 text-center z-10 flex flex-col items-center">
+            <!-- Prominent Uploaded Circular Emblem -->
+            <div class="mb-7 relative group">
+                <div
+                    class="w-48 h-48 sm:w-60 sm:h-60 rounded-full shimmer-ring p-1.5 shadow-2xl shadow-black/50 transition-transform duration-500 group-hover:scale-[1.03]">
+                    <div
+                        class="w-full h-full rounded-full overflow-hidden bg-[#faf6ef] flex items-center justify-center">
+                        <img src="./img/logo2026winterlarge.jpeg"
+                            alt="Vega Recept Lapozó – vegán is | Áldott Karácsonyt Mindenkinek!"
+                            onerror="this.src='./img/logo2026winterlarge.jpeg';"
+                            class="w-full h-full object-contain rounded-full">
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream/10 border border-gold/50 text-gold-bright text-xs sm:text-sm font-medium mb-4">
+                <span>🎄</span>
+                <span>vegareceptlapozo.onrender.com • Ünnepi Kiadás</span>
+                <span>🎄</span>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-cream mb-4 drop-shadow">
+                Áldott Karácsonyt Mindenkinek!
+            </h1>
+
+            <p class="text-base sm:text-lg text-cream/85 max-w-2xl mx-auto leading-relaxed">
+                Ünnepi vega és vegán receptek a karácsonyi asztalra – hagyományos ízek növényi köntösben, hogy mindenki
+                együtt ünnepelhessen.
+            </p>
+        </div>
+        <!-- Decorative Scalloped Bottom Divider -->
+        <div class="absolute bottom-0 left-0 right-0 h-8 bg-cream rounded-t-[50%] scale-x-110"></div>
+    </section>
+
+    <!-- Main Recipes Section -->
+    <main id="receptek" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Section Title -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-berry font-semibold text-sm uppercase tracking-widest">Kiemelt Válogatás</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2 mb-3">
+                Karácsonyi Receptgyűjtemény
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-berry via-gold-bright to-forest mx-auto rounded-full"></div>
+        </div>
+
+        <div class="search-card">
+            <div class="search-row c1">
+                <!-- Recept név keresés -->
+                <div class="form-group">
+                    <label for="kereso_nev">Keresés név alapján</label>
+                    <input type="text" id="kereso_nev" placeholder="Pl.: Gyümölcsös piskóta..." />
+                </div>
+            </div>
+            <div class="search-row c2">
+                <div class="form-group">
+                    <label>Kategória</label>
+                    <div class="custom-multiselect" id="ms_kategoria" data-placeholder="Összes kategória">
+                        <div class="multiselect-trigger" tabindex="0">
+                            <div class="selected-tags">
+                                <span class="placeholder">Összes kategória</span>
+                            </div>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="multiselect-dropdown">
+                            <input type="text" class="multiselect-search" placeholder="Keresés..." />
+                            <ul class="multiselect-options"></ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Alapanyag szűrő -->
+                <div class="form-group">
+                    <label>Alapanyag</label>
+                    <div class="custom-multiselect" id="ms_alapanyag" data-placeholder="Összes alapanyag">
+                        <div class="multiselect-trigger" tabindex="0">
+                            <div class="selected-tags">
+                                <span class="placeholder">Összes alapanyag</span>
+                            </div>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="multiselect-dropdown">
+                            <input type="text" class="multiselect-search" placeholder="Keresés..." />
+                            <ul class="multiselect-options"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Responsive Recipe Grid -->
+        <div id="receptek_lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+            <!-- Recipe cards will be dynamically rendered here -->
+        </div>
+        <button id="scrollToTopBtn" title="Vissza az oldal tetejére" aria-label="Vissza az oldal tetejére">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 15l-6-6-6 6" />
+            </svg>
+        </button>
+        <div id="status" class="recipes-grid"></div>
+        <div id="sentinel" aria-hidden="true" class="recipes-grid"></div>
+    </main>
+
+    <!-- Cozy Newsletter & Footer Section -->
+    <footer id="kapcsolat" class="bg-forest text-cream border-t-4 border-gold">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center pb-12 border-b border-cream/15">
+                <div>
+                    <span
+                        class="inline-block px-3 py-1 rounded-full bg-berry text-xs font-semibold tracking-wider uppercase mb-4">
+                        Kapcsolat
+                    </span>
+                    <h3 class="font-serif text-3xl font-bold text-cream mb-3">
+                        Kellemes Karácsonyi Ünnepeket!
+                    </h3>
+                    <p class="text-cream/80 max-w-md leading-relaxed">
+                        Ha fejlesztésre van szükséged, keress meg!
+                    </p>
+                </div>
+
+                <!-- Newsletter Form -->
+                <form onsubmit="handleNewsletter(event)"
+                    class="bg-forest-dark/60 p-6 sm:p-8 rounded-2xl border border-gold/30 shadow-xl">
+                    <label for="newsletter-email" class="block text-sm font-medium text-gold-bright mb-2">
+                        E-mail címem
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <a href="mailto:sosprogramozas@gmail.com" class="text-gold-bright underline">sosprogramozas@gmail.com</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bottom Copyright Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-cream/70">
+                <p>
+                    &copy; 2026 <strong class="text-cream">Vega Recept Lapozó – vegán is</strong>
+                    (vegareceptlapozo.onrender.com). Minden jog fenntartva.
+                </p>
+                <div class="flex items-center gap-4">
+                    <span class="text-gold-bright">🎄</span>
+                    <span>Készült szeretettel az ünnepi asztalra</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Recipe Detail Modal -->
+    <div id="receptModal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+        <div
+            class="modal-enter relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-cream rounded-2xl shadow-2xl border-2 border-gold/50">
+            <div id="modal-banner"
+                class="relative h-56 sm:h-64 bg-gradient-to-br from-[#14291d] to-[#2d5a3f] flex items-center justify-center rounded-t-2xl overflow-hidden">
+                <div id="modal-illustration" class="w-full h-full flex items-center justify-center"></div>
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none">
+                </div>
+                <button id="modalClose2" onclick="getElementById('modalClose').click()" aria-label="Bezárás"
+                    class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-cream/90 hover:bg-white text-forest flex items-center justify-center shadow-lg transition-transform hover:scale-105">
+                    ✕
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modalTitle" class="font-serif text-2xl sm:text-3xl font-bold text-forest mb-3"></h3>
+
+                <p id="modalSource" class="text-gray-600 mb-6 leading-relaxed"></p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl border border-gold/30 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-berry mb-3 flex items-center gap-2">
+                            <span>🛒</span> Kategóriák és Hozzávalók
+                        </h4>
+                        <p id="modalTags" class="space-y-2 text-sm text-gray-700 list-disc list-inside"></p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-gold/30 shadow-sm">
+                        <h4 class="font-serif text-lg font-bold text-forest mb-3 flex items-center gap-2">
+                            <span>👩‍🍳</span> Elkészítés
+                        </h4>
+                        <p id="modalDescription" class="space-y-3 text-sm text-gray-700 list-decimal list-inside"></p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button id="modalClose"
+                        class="px-6 py-2.5 rounded-xl bg-forest hover:bg-forest-light text-cream font-semibold transition-colors shadow">
+                        Bezárás
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- JavaScript Application Logic -->
+    <script>
+        // 1. Recipe Data (6 Festive Hungarian Vegan/Vegetarian Recipes)
+        <!-- JavaScript fájlok -->
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                if (localStorage.getItem('token')) {
+                    window.location.href = "/";
+                }
+                // 1. Dinamikusan betöltjük a modult
+                const module = await import("./js/load.js");
+
+                // 2. Kinyerjük a default exportot (ami a pendingNode függvényünk)
+
+                console.log("load.js sikeresen betöltve.");
+
+                // 3. Meghívhatjuk a függvényt
+                const isNodeReady = await module.pendingNode();
+
+                if (isNodeReady.ready) {
+                    console.log("A szerver elérhető!");
+                    const keresoJs = await import("./js/kereso.js");
+                    await keresoJs.loadKereso(); // Meghívjuk a default exportált függvényt
+
+                } else {
+                    console.log("A szerver nem válaszol.");
+                }
+            } catch (error) {
+                console.error("Hiba történt a betöltés során:", error);
+            }
+
+            // 2. Render Recipes
+            const recipeGrid = document.getElementById('recipe-grid');
+
+
+
+            // 5. Newsletter Submission
+            function handleNewsletter(e) {
+                e.preventDefault();
+                const emailInput = document.getElementById('newsletter-email');
+                const msg = document.getElementById('newsletter-msg');
+                msg.textContent = `Köszönjük! A(z) ${emailInput.value} címet sikeresen feliratkoztattuk az ünnepi hírlevélre. 🎄`;
+                msg.classList.remove('hidden');
+                emailInput.value = '';
+            }
+
+            // 6. Mobile Menu Toggle
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            }
+
+            // 7. Gentle Snowfall Generator & Toggle
+            let snowEnabled = true;
+            const snowContainer = document.getElementById('snow-container');
+
+            function initSnowfall() {
+                const flakes = ['❄', '❅', '•', '✧'];
+                for (let i = 0; i < 36; i++) {
+                    const flake = document.createElement('span');
+                    flake.className = 'snowflake';
+                    flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+                    flake.style.left = Math.random() * 100 + 'vw';
+                    flake.style.fontSize = (Math.random() * 14 + 8) + 'px';
+                    flake.style.animationDuration = (Math.random() * 8 + 7) + 's';
+                    flake.style.animationDelay = (Math.random() * 10) + 's';
+                    flake.style.opacity = (Math.random() * 0.6 + 0.3).toString();
+                    snowContainer.appendChild(flake);
+                }
+            }
+
+            function toggleSnow() {
+                snowEnabled = !snowEnabled;
+                snowContainer.style.opacity = snowEnabled ? '1' : '0';
+                document.getElementById('snow-text').textContent = snowEnabled ? 'Hóesés: BE' : 'Hóesés: KI';
+                document.getElementById('snow-icon').textContent = snowEnabled ? '❄️' : '⏸️';
+            }
+
+            initSnowfall();
+
+            document.getElementById('snow-toggle-btn').addEventListener('click', function () {
+                toggleSnow();
+                if (snowEnabled) {
+                    this.textContent = 'Hóesés: BE';
+                    document.getElementById('snow-icon').textContent = '❄️';
+                } else {
+                    this.textContent = 'Hóesés: KI';
+                    document.getElementById('snow-icon').textContent = '⏸️';
+                }
+            });
+
+            const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add("show");
+                } else {
+                    scrollToTopBtn.classList.remove("show");
+                }
+            });
+
+            scrollToTopBtn.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
+
+        });
+    </script>
+</body>
+
+</html>

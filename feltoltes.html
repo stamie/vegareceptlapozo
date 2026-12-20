@@ -151,6 +151,9 @@
   <script type="module">
     document.addEventListener("DOMContentLoaded", async () => {
       try {
+        if (!localStorage.getItem('token')) {
+          window.location.href = "/";
+        }
         const module = await import("./js/load.js");
         console.log("load.js sikeresen betöltve.");
         const isNodeReady = await module.pendingNode();

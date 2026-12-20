@@ -99,6 +99,9 @@
   <script type="module">
     document.addEventListener("DOMContentLoaded", async () => {
       try {
+        if (!localStorage.getItem('token') && Date.now() < new Date('2026-12-28').getTime()) {
+          window.location.href = "/index2026winter.html";
+        }
         // 1. Dinamikusan betöltjük a modult
         const module = await import("./js/load.js");
 
