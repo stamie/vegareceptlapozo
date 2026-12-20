@@ -580,6 +580,7 @@ async function loadKereso() {
   if (isFetchKategoria && window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
     kategoriaSelect.selectedValues.add('kará_1797512140584');
     kategoriaSelect.updateTags();
+    kategoriak_ = ['kará_1797512140584'];
     page = 1;
     loadMore(); // Betöltés a kategória kiválasztása után
   } else {
