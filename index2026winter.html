@@ -394,6 +394,62 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #c9a227;
+            /* Arany szegély */
+            background-color: #1e4620;
+            /* Mély fenyőzöld */
+            color: #ffffff;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+
+            box-shadow: 0 6px 18px rgba(30, 70, 32, 0.35);
+
+            /* Alapból rejtett, finom előtűnéssel */
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(14px);
+            transition: all 0.28s ease;
+        }
+
+        #scrollToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        #scrollToTopBtn:hover {
+            background-color: #2d6230;
+            /* Világosabb fenyőzöld */
+            transform: translateY(-3px);
+            box-shadow: 0 10px 24px rgba(30, 70, 32, 0.45);
+        }
+
+        #scrollToTopBtn:active {
+            transform: translateY(0);
+        }
+
+        /* Mobil nézeten kicsit kisebb és közelebb a sarokhoz */
+        @media (max-width: 720px) {
+            #scrollToTopBtn {
+                bottom: 16px;
+                right: 16px;
+                width: 44px;
+                height: 44px;
+            }
+        }
     </style>
 </head>
 
@@ -570,6 +626,12 @@
         <div id="receptek_lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
             <!-- Recipe cards will be dynamically rendered here -->
         </div>
+        <button id="scrollToTopBtn" title="Vissza az oldal tetejére" aria-label="Vissza az oldal tetejére">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 15l-6-6-6 6" />
+            </svg>
+        </button>
         <div id="status" class="recipes-grid"></div>
         <div id="sentinel" aria-hidden="true" class="recipes-grid"></div>
     </main>
@@ -759,7 +821,22 @@
                 }
             });
 
+            const scrollToTopBtn = document.getElementById("scrollToTopBtn");
 
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 300) {
+                    scrollToTopBtn.classList.add("show");
+                } else {
+                    scrollToTopBtn.classList.remove("show");
+                }
+            });
+
+            scrollToTopBtn.addEventListener("click", () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth"
+                });
+            });
 
         });
     </script>
