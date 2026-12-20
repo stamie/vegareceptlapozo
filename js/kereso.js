@@ -217,17 +217,17 @@ async function loadKereso() {
 
   //}
   let userToken = localStorage.getItem("token");
-  let header = {
+  let headers = {
     "Content-Type": "application/json",
   };
   if (userToken) {
-    header["Authorization"] = `Bearer ${userToken}`;
+    headers.Authorization = `Bearer ${userToken}`;
   }
   async function fetchAll() {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
     return await fetch("https://node-receptek.onrender.com/data/receptek", {
       method: "GET",
-      headers: header,
+      headers: headers,
     })
       .then((response) => response.json())
       .then((data) => {
