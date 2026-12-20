@@ -582,7 +582,8 @@ async function loadKereso() {
     kategoriaSelect.updateTags();
     kategoriak_ = ['kará_1797512140584'];
     page = 1;
-    loadMore(); // Betöltés a kategória kiválasztása után
+    filterRecipes(); // Szűrés a kategória kiválasztása után
+    
   } else {
     loadMore(); // Betöltés azonnal
   }
