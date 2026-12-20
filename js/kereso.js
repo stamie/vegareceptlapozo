@@ -215,16 +215,16 @@ async function loadKereso() {
     console.log(alapanyagok_)
   });
 
-  //}
-  let userToken = localStorage.getItem("token");
-  let headers = {
-    "Content-Type": "application/json",
-  };
-  if (userToken) {
-    headers.Authorization = `Bearer ${userToken}`;
-  }
+   
   async function fetchAll() {
     // Fetch a https://onrender.com/receptek url-ről, majd a JSON feldolgozása
+    let headers = {
+      "Content-Type": "application/json",
+    };
+    let userToken = localStorage.getItem("token");
+    if (userToken) {
+      headers.Authorization = `Bearer ${userToken}`;
+    }
     return await fetch("https://node-receptek.onrender.com/data/receptek", {
       method: "GET",
       headers: headers,
@@ -322,7 +322,7 @@ async function loadKereso() {
         const isFestive = recipe.kategoriak.some((k) => k.kod === 'kará_1797512140584') ? 'ünnepi' : 'hétköznapi';
         modalIllustration.innerHTML = getRecipeIllustration(isFestive);
 
-        if(isFestive === 'ünnepi') {
+        if (isFestive === 'ünnepi') {
           modalIllustration.classList.add("bg-forest");
         } else {
           modalIllustration.classList.add("bg-lightgreen");
@@ -578,7 +578,7 @@ async function loadKereso() {
 
   observer.observe(sentinelEl);
   loadMore(); // Első oldal azonnali betöltése
-  
+
 
 
   window.openModal = openModal;
