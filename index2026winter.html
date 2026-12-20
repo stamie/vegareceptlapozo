@@ -520,6 +520,9 @@
         <!-- JavaScript fájlok -->
         document.addEventListener("DOMContentLoaded", async () => {
             try {
+                if (localStorage.getItem('token')) {
+                    window.location.href = "/";
+                }
                 // 1. Dinamikusan betöltjük a modult
                 const module = await import("./js/load.js");
 
@@ -541,9 +544,6 @@
             } catch (error) {
                 console.error("Hiba történt a betöltés során:", error);
             }
-
-
-
 
             // 2. Render Recipes
             const recipeGrid = document.getElementById('recipe-grid');
