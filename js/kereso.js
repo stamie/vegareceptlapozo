@@ -203,8 +203,8 @@ async function loadKereso() {
     console.log(kategoriak_);
   });
   if (window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
-    kategoriaSelect.selected('kará_1797512140584');
-    kategoriaSelect.updateTags();
+    kategoriaSelect.toggleSelection('kará_1797512140584');
+    kategoriaSelect.onChange(kategoriaSelect.getValues());
    
     
   }
