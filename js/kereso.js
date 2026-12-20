@@ -203,9 +203,9 @@ async function loadKereso() {
     console.log(kategoriak_);
   });
   if (window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
-    kategoriaSelect.selectedValues.add('kará_1797512140584');
+    kategoriaSelect.selected('kará_1797512140584');
     kategoriaSelect.updateTags();
-    kategoriak_.push('kará_1797512140584');
+   
     
   }
   const alapanyagSelect = new CustomMultiSelect('ms_alapanyag', alapanyagok, (selected) => {
