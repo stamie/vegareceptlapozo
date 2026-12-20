@@ -167,7 +167,7 @@ async function loadKereso() {
   // szuroKategoria.addEventListener("change", filterRecipes);
   // szuroAlapanyag.addEventListener("change", filterRecipes);
 
-  fetch("https://node-receptek.onrender.com/data/kategoriak")
+  const isFetchKategoria = await fetch("https://node-receptek.onrender.com/data/kategoriak")
     .then((response) => response.json())
     .then((data) => {
       const kategoriak_ = data.data;
@@ -176,8 +176,9 @@ async function loadKereso() {
         kategoriak[index] = { 'value': elem.kod, 'label': elem.nev };
 
       });
+      return true;
     })
-    .catch((error) => console.error("Hiba a kategóriák betöltésekor:", error));
+    .catch((error) => {console.error("Hiba a kategóriák betöltésekor:", error); return false; });
 
   fetch("https://node-receptek.onrender.com/data/alapanyagok")
     .then((response) => response.json())
@@ -575,10 +576,11 @@ async function loadKereso() {
   );
 
   observer.observe(sentinelEl);
-  if (window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
+  if (isFetchKategoria && window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
     kategoriaSelect.selectedValues.add('kará_1797512140584');
     kategoriaSelect.updateTags();
   }
+}
   loadMore(); // Első oldal azonnali betöltése
 
 
