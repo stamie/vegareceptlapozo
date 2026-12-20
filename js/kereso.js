@@ -204,6 +204,7 @@ async function loadKereso() {
   });
   if (window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
     kategoriaSelect.toggleSelection('kará_1797512140584');
+    kategoriaSelect.updateTags();
   }
   const alapanyagSelect = new CustomMultiSelect('ms_alapanyag', alapanyagok, (selected) => {
     console.log('Kiválasztott alapanyagok:', selected);
