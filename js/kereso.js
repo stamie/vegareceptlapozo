@@ -586,7 +586,10 @@ async function loadKereso() {
     filterRecipes(); // Szűrés a kategória kiválasztása után
     
   } else {
-    loadMore(); // Betöltés azonnal
+    kategoriak_ = [];
+    page = 1;
+    receptekLista.innerHTML = "";
+    filterRecipes(); // Betöltés azonnal
   }
 
 
