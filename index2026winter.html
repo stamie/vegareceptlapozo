@@ -524,7 +524,48 @@
             <div class="w-24 h-1 bg-gradient-to-r from-berry via-gold-bright to-forest mx-auto rounded-full"></div>
         </div>
 
-
+        <div class="search-card">
+            <div class="search-row c1">
+                <!-- Recept név keresés -->
+                <div class="form-group">
+                    <label for="kereso_nev">Keresés név alapján</label>
+                    <input type="text" id="kereso_nev" placeholder="Pl.: Gyümölcsös piskóta..." />
+                </div>
+            </div>
+            <div class="search-row c2">
+                <div class="form-group">
+                    <label>Kategória</label>
+                    <div class="custom-multiselect" id="ms_kategoria" data-placeholder="Összes kategória">
+                        <div class="multiselect-trigger" tabindex="0">
+                            <div class="selected-tags">
+                                <span class="placeholder">Összes kategória</span>
+                            </div>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="multiselect-dropdown">
+                            <input type="text" class="multiselect-search" placeholder="Keresés..." />
+                            <ul class="multiselect-options"></ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Alapanyag szűrő -->
+                <div class="form-group">
+                    <label>Alapanyag</label>
+                    <div class="custom-multiselect" id="ms_alapanyag" data-placeholder="Összes alapanyag">
+                        <div class="multiselect-trigger" tabindex="0">
+                            <div class="selected-tags">
+                                <span class="placeholder">Összes alapanyag</span>
+                            </div>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="multiselect-dropdown">
+                            <input type="text" class="multiselect-search" placeholder="Keresés..." />
+                            <ul class="multiselect-options"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Responsive Recipe Grid -->
         <div id="receptek_lista" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
             <!-- Recipe cards will be dynamically rendered here -->
