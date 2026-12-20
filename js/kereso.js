@@ -202,7 +202,9 @@ async function loadKereso() {
     fetchPage(page, pageSize);
     console.log(kategoriak_);
   });
-
+  if (window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
+    kategoriaSelect.toggleSelection('kará_1797512140584');
+  }
   const alapanyagSelect = new CustomMultiSelect('ms_alapanyag', alapanyagok, (selected) => {
     console.log('Kiválasztott alapanyagok:', selected);
     // Itt hívhatod meg a szűrő függvényedet!
@@ -576,6 +578,7 @@ async function loadKereso() {
 
   observer.observe(sentinelEl);
   loadMore(); // Első oldal azonnali betöltése
+  
 
 
   window.openModal = openModal;
