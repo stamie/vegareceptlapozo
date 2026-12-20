@@ -576,12 +576,14 @@ async function loadKereso() {
   );
 
   observer.observe(sentinelEl);
-  loadMore(); // Első oldal azonnali betöltése
+   // Első oldal azonnali betöltése
   if (isFetchKategoria && window.location.href.indexOf('/index2026winter.html') !== -1 && !localStorage.getItem('token')) {
     kategoriaSelect.selectedValues.add('kará_1797512140584');
     kategoriaSelect.updateTags();
     page = 1;
     loadMore(); // Betöltés a kategória kiválasztása után
+  } else {
+    loadMore(); // Betöltés azonnal
   }
 
 
