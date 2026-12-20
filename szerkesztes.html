@@ -18,6 +18,9 @@
   <link rel="stylesheet" href="./css/style.css" />
   <script src="./js/load-header.js"></script>
   <script>
+    if (!localStorage.getItem('token')) {
+      window.location.href = "/";
+    }
     function deleteRecept() {
       const params = new URLSearchParams(window.location.search);
       const Id = params.get("id");
