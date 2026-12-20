@@ -580,7 +580,7 @@ async function loadKereso() {
     kategoriaSelect.selectedValues.add('kará_1797512140584');
     kategoriaSelect.updateTags();
   }
-}
+
   loadMore(); // Első oldal azonnali betöltése
 
 
