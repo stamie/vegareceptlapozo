@@ -479,7 +479,6 @@ async function loadKereso() {
 
     try {
       const data = await fetchPage(page, pageSize);
-      renderRecipes(data.items);
       hasMore = data.hasMore;
       page += 1;
 
@@ -583,13 +582,13 @@ async function loadKereso() {
     kategoriak_ = ['kará_1797512140584'];
     page = 1;
     receptekLista.innerHTML = "";
-    filterRecipes(); // Szűrés a kategória kiválasztása után
+    loadMore(); // Szűrés a kategória kiválasztása után
     
   } else {
     kategoriak_ = [];
     page = 1;
     receptekLista.innerHTML = "";
-    filterRecipes(); // Betöltés azonnal
+    loadMore(); // Betöltés azonnal
   }
 
 
